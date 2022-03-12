@@ -1,0 +1,1999 @@
+[
+  {
+    "line": 2,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:47:51.250Z",
+        "before": [
+          {
+            "result": {
+              "duration": 3001200,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 999900,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 1000700,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 10,
+        "name": "This is login scenario",
+        "description": "",
+        "id": "with-examples;this-is-login-scenario;;2",
+        "after": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 1002400,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 999800,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario Outline",
+        "steps": [
+          {
+            "result": {
+              "duration": 17956320900,
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "Proceed to login page",
+            "match": {
+              "location": "stepDefinitions.DataTableWithExample.proceed_to_login_page()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 163011900,
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "user enters \"Admin\" and password \"admin123\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "Admin",
+                  "offset": 13
+                },
+                {
+                  "val": "admin123",
+                  "offset": 34
+                }
+              ],
+              "location": "stepDefinitions.DataTableWithExample.user_enters_and_password(java.lang.String,java.lang.String)"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 5354393700,
+              "status": "passed"
+            },
+            "line": 6,
+            "name": "clicked button",
+            "match": {
+              "location": "stepDefinitions.DataTableWithExample.clicked_button()"
+            },
+            "keyword": "And "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@DataDriven"
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2022-03-12T08:48:14.853Z",
+        "before": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 1000300,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 11,
+        "name": "This is login scenario",
+        "description": "",
+        "id": "with-examples;this-is-login-scenario;;3",
+        "after": [
+          {
+            "result": {
+              "duration": 1998000,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario Outline",
+        "steps": [
+          {
+            "result": {
+              "duration": 17950567000,
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "Proceed to login page",
+            "match": {
+              "location": "stepDefinitions.DataTableWithExample.proceed_to_login_page()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 91007700,
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "user enters \"Admin\" and password \"admin13\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "Admin",
+                  "offset": 13
+                },
+                {
+                  "val": "admin13",
+                  "offset": 34
+                }
+              ],
+              "location": "stepDefinitions.DataTableWithExample.user_enters_and_password(java.lang.String,java.lang.String)"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 2005149700,
+              "status": "passed"
+            },
+            "line": 6,
+            "name": "clicked button",
+            "match": {
+              "location": "stepDefinitions.DataTableWithExample.clicked_button()"
+            },
+            "keyword": "And "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@DataDriven"
+          }
+        ]
+      }
+    ],
+    "name": "With Examples",
+    "description": "",
+    "id": "with-examples",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/DataTableWithExample.feature",
+    "tags": [
+      {
+        "name": "@DataDriven",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 1
+        }
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:48:34.933Z",
+        "before": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 3,
+        "name": "This is login scenario",
+        "description": "",
+        "id": "without-example-keyword;this-is-login-scenario",
+        "after": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "duration": 22983268400,
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "Go to login page",
+            "match": {
+              "location": "stepDefinitions.DataTableWithHeaderDef.go_to_login_page()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 241020500,
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "enter the below credentials",
+            "match": {
+              "location": "stepDefinitions.DataTableWithHeaderDef.enter_the_below_credentials(io.cucumber.datatable.DataTable)"
+            },
+            "rows": [
+              {
+                "cells": [
+                  "UserName",
+                  "Password"
+                ]
+              },
+              {
+                "cells": [
+                  "Admin",
+                  "admin123"
+                ]
+              }
+            ],
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 5545405000,
+              "status": "passed"
+            },
+            "line": 8,
+            "name": "click login button",
+            "match": {
+              "location": "stepDefinitions.DataTableWithHeaderDef.click_login_button()"
+            },
+            "keyword": "And "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@DataDriven"
+          }
+        ]
+      }
+    ],
+    "name": "Without Example keyword",
+    "description": "",
+    "id": "without-example-keyword",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/DataTableWithHeader.feature",
+    "tags": [
+      {
+        "name": "@DataDriven",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 1
+        }
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:49:03.723Z",
+        "before": [
+          {
+            "result": {
+              "duration": 999500,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 3,
+        "name": "This is login scenario",
+        "description": "",
+        "id": "simple-data-table;this-is-login-scenario",
+        "after": [
+          {
+            "result": {
+              "duration": 1010900,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "duration": 66144421600,
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "You are on the login page",
+            "match": {
+              "location": "stepDefinitions.DataTableWithoutHeaderDef.you_are_on_the_login_page()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "error_message": "io.cucumber.datatable.UndefinedDataTableTypeException: Can\u0027t convert DataTable to List\u003cjava.lang.String\u003e.\nPlease review these problems:\n\n - There was a table cell transformer for java.lang.String but the table was too wide to use it.\n   Please reduce the table width to use this converter.\n\n - There was no table entry or table row transformer registered for java.lang.String.\n   Please consider registering a table entry or row transformer.\n\nNote: Usually solving one is enough\r\n\tat io.cucumber.datatable.UndefinedDataTableTypeException.listNoConverterDefined(UndefinedDataTableTypeException.java:110)\r\n\tat io.cucumber.datatable.DataTableTypeRegistryTableConverter.toList(DataTableTypeRegistryTableConverter.java:144)\r\n\tat io.cucumber.datatable.DataTable.asList(DataTable.java:181)\r\n\tat stepDefinitions.DataTableWithoutHeaderDef.you_enter_the_below_credentials(DataTableWithoutHeaderDef.java:24)\r\n\tat ✽.You enter the below credentials(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/DataTableWithoutHeader.feature:5)\r\n",
+              "duration": 3998600,
+              "status": "failed"
+            },
+            "line": 5,
+            "name": "You enter the below credentials",
+            "match": {
+              "location": "stepDefinitions.DataTableWithoutHeaderDef.you_enter_the_below_credentials(io.cucumber.datatable.DataTable)"
+            },
+            "rows": [
+              {
+                "cells": [
+                  "Admin",
+                  "admin123"
+                ]
+              }
+            ],
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 1000000,
+              "status": "skipped"
+            },
+            "line": 7,
+            "name": "click the login button",
+            "match": {
+              "location": "stepDefinitions.DataTableWithoutHeaderDef.click_the_login_button()"
+            },
+            "keyword": "And "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@DataDriven"
+          }
+        ]
+      }
+    ],
+    "name": "simple data table",
+    "description": "",
+    "id": "simple-data-table",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/DataTableWithoutHeader.feature",
+    "tags": [
+      {
+        "name": "@DataDriven",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 1
+        }
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "elements": [
+      {
+        "line": 3,
+        "name": "Student completed School Education",
+        "description": "",
+        "type": "background",
+        "keyword": "Background",
+        "steps": [
+          {
+            "result": {
+              "duration": 1000100,
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "The student finished high school",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_finished_high_school()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "the student finished higher secondary",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_finished_higher_secondary()"
+            },
+            "keyword": "Given "
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2022-03-12T08:50:10.760Z",
+        "before": [
+          {
+            "result": {
+              "duration": 1000000,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 7,
+        "name": "To study medicine",
+        "description": "",
+        "id": "to-explain-the-usage-of-background;to-study-medicine",
+        "after": [
+          {
+            "result": {
+              "duration": 1000600,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "duration": 1000100,
+              "status": "passed"
+            },
+            "line": 8,
+            "name": "the student applied for the medical course",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_applied_for_the_medical_course()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 9,
+            "name": "the student cleared the entrance exam",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_cleared_the_entrance_exam()"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 10,
+            "name": "the student is eligible for joining any Medical institute",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_is_eligible_for_joining_any_Medical_institute()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@BackgroundExample"
+          }
+        ]
+      },
+      {
+        "line": 3,
+        "name": "Student completed School Education",
+        "description": "",
+        "type": "background",
+        "keyword": "Background",
+        "steps": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "The student finished high school",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_finished_high_school()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "the student finished higher secondary",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_finished_higher_secondary()"
+            },
+            "keyword": "Given "
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2022-03-12T08:50:10.782Z",
+        "before": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 12,
+        "name": "To study Engineering",
+        "description": "",
+        "id": "to-explain-the-usage-of-background;to-study-engineering",
+        "after": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 13,
+            "name": "the student applied for the Engineering course",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_applied_for_the_Engineering_course()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 999800,
+              "status": "passed"
+            },
+            "line": 14,
+            "name": "the student has a sayable cut off",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_has_a_sayable_cut_off()"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 15,
+            "name": "the student is eligible for joining any Engineering institute",
+            "match": {
+              "location": "stepDefinitions.BackgroundExample_Step_Def.the_student_is_eligible_for_joining_any_Engineering_institute()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@BackgroundExample"
+          }
+        ]
+      }
+    ],
+    "name": "To explain the usage of background",
+    "description": "",
+    "id": "to-explain-the-usage-of-background",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/HigherStudies_Background.feature",
+    "tags": [
+      {
+        "name": "@BackgroundExample",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 1
+        }
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:50:10.823Z",
+        "before": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 3,
+        "name": "Hook scenario Explanation",
+        "description": "",
+        "id": "explaining-hooks;hook-scenario-explanation",
+        "after": [
+          {
+            "result": {
+              "duration": 1000600,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 999900,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "Thanos has the Inifinity Stones",
+            "match": {
+              "location": "stepDefinitions.Thanos_StepDef_Hooks.thanos_has_the_Inifinity_Stones()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "Thanos snaps his fingers",
+            "match": {
+              "location": "stepDefinitions.Thanos_StepDef_Hooks.thanos_snaps_his_fingers()"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 997700,
+              "status": "passed"
+            },
+            "line": 6,
+            "name": "half of the living things died",
+            "match": {
+              "location": "stepDefinitions.Thanos_StepDef_Hooks.half_of_the_living_things_died()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@Hooks"
+          }
+        ]
+      }
+    ],
+    "name": "Explaining Hooks",
+    "description": "",
+    "id": "explaining-hooks",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/IAmInevitable_hook.feature",
+    "tags": [
+      {
+        "name": "@Hooks",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 1
+        }
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:50:10.838Z",
+        "before": [
+          {
+            "result": {
+              "duration": 1000800,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 4,
+        "name": "positive scenario",
+        "description": "",
+        "id": "login-feature;positive-scenario",
+        "after": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "duration": 21005417700,
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "user is on login page",
+            "match": {
+              "location": "stepDefinitions.LoginSteps.user_is_on_login_page()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 74005200,
+              "status": "passed"
+            },
+            "line": 6,
+            "name": "the user enters the valid username and password",
+            "match": {
+              "location": "stepDefinitions.LoginSteps.the_user_enters_the_valid_username_and_password()"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 5453271100,
+              "status": "passed"
+            },
+            "line": 7,
+            "name": "click on the login button",
+            "match": {
+              "location": "stepDefinitions.LoginSteps.click_on_the_login_button()"
+            },
+            "keyword": "And "
+          },
+          {
+            "result": {
+              "error_message": "org.openqa.selenium.NoSuchElementException: Unable to locate element: Welcome Admin\nFor documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html\nBuild info: version: \u00273.11.0\u0027, revision: \u0027e59cfb3\u0027, time: \u00272018-03-11T20:26:55.152Z\u0027\nSystem info: host: \u0027DESKTOP-H369NVH\u0027, ip: \u0027192.168.214.37\u0027, os.name: \u0027Windows 10\u0027, os.arch: \u0027amd64\u0027, os.version: \u002710.0\u0027, java.version: \u002716\u0027\nDriver info: org.openqa.selenium.firefox.FirefoxDriver\nCapabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 15064, moz:profile: C:\\Users\\HP\\AppData\\Local\\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}\nSession ID: 36aaad70-2408-4072-b9bd-4a574773c3ba\n*** Element info: {Using\u003dlink text, value\u003dWelcome Admin}\r\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)\r\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:78)\r\n\tat java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)\r\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)\r\n\tat java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)\r\n\tat org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)\r\n\tat org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:319)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElementByLinkText(RemoteWebDriver.java:373)\r\n\tat org.openqa.selenium.By$ByLinkText.findElement(By.java:246)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:311)\r\n\tat stepDefinitions.LoginSteps.the_user_should_be_navigated_to_home_page(LoginSteps.java:38)\r\n\tat ✽.the user should be navigated to home page(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/Login.feature:8)\r\n",
+              "duration": 516300600,
+              "status": "failed"
+            },
+            "line": 8,
+            "name": "the user should be navigated to home page",
+            "match": {
+              "location": "stepDefinitions.LoginSteps.the_user_should_be_navigated_to_home_page()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@SimpleLogin"
+          },
+          {
+            "name": "@DataDriven"
+          },
+          {
+            "name": "@Positive"
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2022-03-12T08:50:37.916Z",
+        "before": [
+          {
+            "result": {
+              "duration": 1000000,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 998700,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 11,
+        "name": "Negative scenario",
+        "description": "",
+        "id": "login-feature;negative-scenario",
+        "after": [
+          {
+            "result": {
+              "duration": 999600,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 1001500,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "duration": 31459040400,
+              "status": "passed"
+            },
+            "line": 12,
+            "name": "user is on login page",
+            "match": {
+              "location": "stepDefinitions.LoginSteps.user_is_on_login_page()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 520385200,
+              "status": "passed"
+            },
+            "line": 13,
+            "name": "the user enters the valid username and password",
+            "match": {
+              "location": "stepDefinitions.LoginSteps.the_user_enters_the_valid_username_and_password()"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 4510516800,
+              "status": "passed"
+            },
+            "line": 14,
+            "name": "click on the login button",
+            "match": {
+              "location": "stepDefinitions.LoginSteps.click_on_the_login_button()"
+            },
+            "keyword": "And "
+          },
+          {
+            "result": {
+              "error_message": "org.openqa.selenium.NoSuchElementException: Unable to locate element: Welcome Admin\nFor documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html\nBuild info: version: \u00273.11.0\u0027, revision: \u0027e59cfb3\u0027, time: \u00272018-03-11T20:26:55.152Z\u0027\nSystem info: host: \u0027DESKTOP-H369NVH\u0027, ip: \u0027192.168.214.37\u0027, os.name: \u0027Windows 10\u0027, os.arch: \u0027amd64\u0027, os.version: \u002710.0\u0027, java.version: \u002716\u0027\nDriver info: org.openqa.selenium.firefox.FirefoxDriver\nCapabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 16472, moz:profile: C:\\Users\\HP\\AppData\\Local\\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}\nSession ID: c1bc5afa-ef32-44ed-9037-0573d9f62051\n*** Element info: {Using\u003dlink text, value\u003dWelcome Admin}\r\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)\r\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:78)\r\n\tat java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)\r\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)\r\n\tat java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)\r\n\tat org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)\r\n\tat org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:319)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElementByLinkText(RemoteWebDriver.java:373)\r\n\tat org.openqa.selenium.By$ByLinkText.findElement(By.java:246)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:311)\r\n\tat stepDefinitions.LoginSteps.the_user_should_be_navigated_to_home_page(LoginSteps.java:38)\r\n\tat ✽.the user should be navigated to home page(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/Login.feature:15)\r\n",
+              "duration": 192013600,
+              "status": "failed"
+            },
+            "line": 15,
+            "name": "the user should be navigated to home page",
+            "match": {
+              "location": "stepDefinitions.LoginSteps.the_user_should_be_navigated_to_home_page()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@SimpleLogin"
+          },
+          {
+            "name": "@DataDriven"
+          },
+          {
+            "name": "@Negative"
+          }
+        ]
+      }
+    ],
+    "name": "Login feature",
+    "description": "",
+    "id": "login-feature",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/Login.feature",
+    "tags": [
+      {
+        "name": "@SimpleLogin",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 1
+        }
+      },
+      {
+        "name": "@DataDriven",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 14
+        }
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:51:14.615Z",
+        "before": [
+          {
+            "result": {
+              "duration": 999800,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 3,
+        "name": "Google search scenario",
+        "description": "",
+        "id": "this-is-to-test-google-search;google-search-scenario",
+        "after": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 1000900,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "duration": 23029462100,
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "user is entering google.co.in",
+            "match": {
+              "location": "stepDefinitions.OpenGoogleDefinitions.user_is_entering_google_co_in()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 329974800,
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "user is typing the search term \"Agniprasath\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "Agniprasath",
+                  "offset": 32
+                }
+              ],
+              "location": "stepDefinitions.OpenGoogleDefinitions.user_is_typing_the_search_term(java.lang.String)"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 409885900,
+              "status": "passed"
+            },
+            "line": 6,
+            "name": "enters the return key",
+            "match": {
+              "location": "stepDefinitions.OpenGoogleDefinitions.enters_the_return_key()"
+            },
+            "keyword": "And "
+          },
+          {
+            "result": {
+              "error_message": "org.openqa.selenium.NoSuchElementException: Unable to locate element: agni\nFor documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html\nBuild info: version: \u00273.11.0\u0027, revision: \u0027e59cfb3\u0027, time: \u00272018-03-11T20:26:55.152Z\u0027\nSystem info: host: \u0027DESKTOP-H369NVH\u0027, ip: \u0027192.168.214.37\u0027, os.name: \u0027Windows 10\u0027, os.arch: \u0027amd64\u0027, os.version: \u002710.0\u0027, java.version: \u002716\u0027\nDriver info: org.openqa.selenium.firefox.FirefoxDriver\nCapabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 18028, moz:profile: C:\\Users\\HP\\AppData\\Local\\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}\nSession ID: d50d2bcc-ecd2-498a-9cda-fbee12dad95b\n*** Element info: {Using\u003dpartial link text, value\u003dagni}\r\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)\r\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:78)\r\n\tat java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)\r\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)\r\n\tat java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)\r\n\tat org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)\r\n\tat org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:319)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElementByPartialLinkText(RemoteWebDriver.java:381)\r\n\tat org.openqa.selenium.By$ByPartialLinkText.findElement(By.java:273)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:311)\r\n\tat stepDefinitions.OpenGoogleDefinitions.the_user_should_see_the_search_results(OpenGoogleDefinitions.java:37)\r\n\tat ✽.the user should see the search results(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/OpenGoogle.feature:7)\r\n",
+              "duration": 307168700,
+              "status": "failed"
+            },
+            "line": 7,
+            "name": "the user should see the search results",
+            "match": {
+              "location": "stepDefinitions.OpenGoogleDefinitions.the_user_should_see_the_search_results()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@OpenGoogle"
+          }
+        ]
+      }
+    ],
+    "name": "This is to test google search",
+    "description": "",
+    "id": "this-is-to-test-google-search",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/OpenGoogle.feature",
+    "tags": [
+      {
+        "name": "@OpenGoogle",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 1
+        }
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:51:38.708Z",
+        "before": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 999800,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 5,
+        "name": "This is First Scenario",
+        "description": "",
+        "id": "test-tagged-hooks;this-is-first-scenario",
+        "after": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 6,
+            "name": "this is the first step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_First_Step()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 7,
+            "name": "this is the second step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_Second_Step()"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 999000,
+              "status": "passed"
+            },
+            "line": 8,
+            "name": "this is the third step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_Third_Step()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@TaggedHooks"
+          },
+          {
+            "name": "@First"
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2022-03-12T08:51:38.718Z",
+        "before": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeSecond()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 11,
+        "name": "This is Second Scenario",
+        "description": "",
+        "id": "test-tagged-hooks;this-is-second-scenario",
+        "after": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 12,
+            "name": "this is the first step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_First_Step()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 13,
+            "name": "this is the second step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_Second_Step()"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 14,
+            "name": "this is the third step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_Third_Step()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@TaggedHooks"
+          },
+          {
+            "name": "@Second"
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2022-03-12T08:51:38.726Z",
+        "before": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 999500,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeThird()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 17,
+        "name": "This is Third Scenario",
+        "description": "",
+        "id": "test-tagged-hooks;this-is-third-scenario",
+        "after": [
+          {
+            "result": {
+              "duration": 1000700,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterThird()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 18,
+            "name": "this is the first step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_First_Step()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 19,
+            "name": "this is the second step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_Second_Step()"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 20,
+            "name": "this is the third step",
+            "match": {
+              "location": "stepDefinitions.Step_Def_TaggedHooks.This_Is_The_Third_Step()"
+            },
+            "keyword": "Then "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@TaggedHooks"
+          },
+          {
+            "name": "@Third"
+          }
+        ]
+      }
+    ],
+    "name": "Test Tagged Hooks",
+    "description": "",
+    "id": "test-tagged-hooks",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/TaggedHook.feature",
+    "tags": [
+      {
+        "name": "@TaggedHooks",
+        "type": "Tag",
+        "location": {
+          "line": 1,
+          "column": 1
+        }
+      }
+    ]
+  },
+  {
+    "line": 1,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:51:38.740Z",
+        "before": [
+          {
+            "result": {
+              "duration": 1000300,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 2,
+        "name": "This is an expression scenario",
+        "description": "",
+        "id": "this-feature-file-is-to-explain-expressions;this-is-an-expression-scenario",
+        "after": [
+          {
+            "result": {
+              "duration": 999200,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 2002500,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 3,
+            "name": "I have 1 laptop",
+            "match": {
+              "arguments": [
+                {
+                  "val": "1",
+                  "offset": 7
+                }
+              ],
+              "location": "stepDefinitions.ExpressionStepDef.I_have_1_laptop(int)"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 104182900,
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "I have a 7.5 CGPA",
+            "match": {
+              "arguments": [
+                {
+                  "val": "7.5",
+                  "offset": 9
+                }
+              ],
+              "location": "stepDefinitions.ExpressionStepDef.i_have_a_CGPA(float)"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "\"Arya\" is elder to \"Agni\" and \"Riya\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "Arya",
+                  "offset": 1
+                },
+                {
+                  "val": "Agni",
+                  "offset": 20
+                },
+                {
+                  "val": "Riya",
+                  "offset": 31
+                }
+              ],
+              "location": "stepDefinitions.ExpressionStepDef.is_elder_to_and(java.lang.String,java.lang.String,java.lang.String)"
+            },
+            "keyword": "Given "
+          }
+        ]
+      }
+    ],
+    "name": "This feature file is to explain expressions",
+    "description": "",
+    "id": "this-feature-file-is-to-explain-expressions",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/expressions.feature",
+    "tags": []
+  },
+  {
+    "line": 1,
+    "elements": [
+      {
+        "start_timestamp": "2022-03-12T08:51:38.864Z",
+        "before": [
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "duration": 6995800,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.beforeScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.beforeScenario()"
+            }
+          }
+        ],
+        "line": 2,
+        "name": "This is login scenario",
+        "description": "",
+        "id": "this-is-the-login-feature-for-orange-hrm;this-is-login-scenario",
+        "after": [
+          {
+            "result": {
+              "duration": 999300,
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.Thanos_SimpleHookExample.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.TaggedHook.afterScenario()"
+            }
+          },
+          {
+            "result": {
+              "status": "passed"
+            },
+            "match": {
+              "location": "hooks.BackgroundHooks.afterScenario()"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Scenario",
+        "steps": [
+          {
+            "result": {
+              "duration": 22743988200,
+              "status": "passed"
+            },
+            "line": 3,
+            "name": "user is on the login page",
+            "match": {
+              "location": "stepDefinitions.LoginStepDefWithData.user_is_on_the_login_page()"
+            },
+            "keyword": "Given "
+          },
+          {
+            "result": {
+              "duration": 101006500,
+              "status": "passed"
+            },
+            "line": 4,
+            "name": "the user enters the valid credentials \"Admin\" and \"admin123\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "Admin",
+                  "offset": 39
+                },
+                {
+                  "val": "admin123",
+                  "offset": 51
+                }
+              ],
+              "location": "stepDefinitions.LoginStepDefWithData.the_user_enters_the_valid_credentials_and(java.lang.String,java.lang.String)"
+            },
+            "keyword": "When "
+          },
+          {
+            "result": {
+              "duration": 3762114200,
+              "status": "passed"
+            },
+            "line": 5,
+            "name": "clicks the login button",
+            "match": {
+              "location": "stepDefinitions.LoginStepDefWithData.clicks_the_login_button()"
+            },
+            "keyword": "And "
+          },
+          {
+            "result": {
+              "error_message": "org.openqa.selenium.NoSuchElementException: Unable to locate element: Welcome Admin\nFor documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html\nBuild info: version: \u00273.11.0\u0027, revision: \u0027e59cfb3\u0027, time: \u00272018-03-11T20:26:55.152Z\u0027\nSystem info: host: \u0027DESKTOP-H369NVH\u0027, ip: \u0027192.168.214.37\u0027, os.name: \u0027Windows 10\u0027, os.arch: \u0027amd64\u0027, os.version: \u002710.0\u0027, java.version: \u002716\u0027\nDriver info: org.openqa.selenium.firefox.FirefoxDriver\nCapabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 14880, moz:profile: C:\\Users\\HP\\AppData\\Local\\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}\nSession ID: 7b5e14dd-236b-4fe8-a6de-b86401521b2e\n*** Element info: {Using\u003dlink text, value\u003dWelcome Admin}\r\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)\r\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:78)\r\n\tat java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)\r\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)\r\n\tat java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)\r\n\tat org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)\r\n\tat org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)\r\n\tat org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:319)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElementByLinkText(RemoteWebDriver.java:373)\r\n\tat org.openqa.selenium.By$ByLinkText.findElement(By.java:246)\r\n\tat org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:311)\r\n\tat stepDefinitions.LoginStepDefWithData.the_user_should_see_the_home_page(LoginStepDefWithData.java:35)\r\n\tat ✽.the user should see the home page(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/loginWithData.feature:6)\r\n",
+              "duration": 225017000,
+              "status": "failed"
+            },
+            "line": 6,
+            "name": "the user should see the home page",
+            "match": {
+              "location": "stepDefinitions.LoginStepDefWithData.the_user_should_see_the_home_page()"
+            },
+            "keyword": "Then "
+          }
+        ]
+      }
+    ],
+    "name": "This is the login feature for Orange HRM",
+    "description": "",
+    "id": "this-is-the-login-feature-for-orange-hrm",
+    "keyword": "Feature",
+    "uri": "file:featureFiles/loginWithData.feature",
+    "tags": []
+  }
+]

@@ -14,7 +14,7 @@ import io.cucumber.junit.CucumberOptions;
 		dryRun=false,
 		monochrome=true,
 		plugin={"html:report/WebReport", "json:report/jsonreport.json","junit:report/xmlreport.xml"}
-		//tags={"@BackgroundExample"}
+		//tags="@BackgroundExample"
 		)
 public class RunnerClass {
 	

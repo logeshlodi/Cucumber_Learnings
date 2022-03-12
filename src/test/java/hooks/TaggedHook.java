@@ -35,8 +35,6 @@ public class TaggedHook {
 		System.out.println("This will run only after the First and Second Scenario");   
 	} 
 
-	
-
 	@After("@Third")
 	public void afterThird(){
 		System.out.println("This will run only after the Third Scenario");   
