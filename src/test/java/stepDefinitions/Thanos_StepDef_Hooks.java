@@ -5,10 +5,10 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class Thanos_StepDef_Hooks {
-	
-	@Given("^Thanos has the Infinity Stones$")
-	public void thanos_has_the_Infinity_Stones() throws Throwable {
-	   System.out.println("Thanos has the Infinity Stones");
+
+	@Given("^Thanos has the Inifinity Stones$")
+	public void thanos_has_the_Inifinity_Stones() throws Throwable {
+		System.out.println("Thanos has the Inifinity Stones");
 	}
 
 	@When("^Thanos snaps his fingers$")

@@ -5,7 +5,7 @@ import io.cucumber.java.Before;
 
 public class Thanos_SimpleHookExample {
 
-	@Before
+	/*@Before
 	public void beforeScenario(){
 		System.out.println("Thanos collects the Infinity stone");
 	}
@@ -13,7 +13,8 @@ public class Thanos_SimpleHookExample {
 	@After
 	public void afterScenario(){
 		System.out.println("After Destroying everything takes rest in the garden");
-	}
+	}*/
+
 }
 
 

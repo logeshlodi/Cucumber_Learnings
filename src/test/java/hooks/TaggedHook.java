@@ -3,9 +3,10 @@ package hooks;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 
+
 public class TaggedHook {
 
-	@Before
+	/*@Before
 	public void beforeScenario(){
 		System.out.println("This will run before the every Scenario");
 	}
@@ -35,8 +36,10 @@ public class TaggedHook {
 		System.out.println("This will run only after the First and Second Scenario");   
 	} 
 
+	
+
 	@After("@Third")
 	public void afterThird(){
 		System.out.println("This will run only after the Third Scenario");   
-	} 
+	} */
 }

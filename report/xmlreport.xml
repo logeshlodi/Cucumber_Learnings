@@ -1,47 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<testsuite errors="0" failures="5" name="io.cucumber.core.plugin.JUnitFormatter" skipped="0" tests="15" time="254.835">
-    <testcase classname="With Examples" name="This is login scenario" time="23.577">
+<testsuite errors="0" failures="0" name="io.cucumber.core.plugin.JUnitFormatter" skipped="0" tests="15" time="41.833">
+    <testcase classname="With Examples" name="This is login scenario" time="4.366">
         <system-out><![CDATA[Given Proceed to login page.................................................passed
 When user enters "Admin" and password "admin123"............................passed
 And clicked button..........................................................passed
 ]]></system-out>
     </testcase>
-    <testcase classname="With Examples" name="This is login scenario 2" time="20.063">
+    <testcase classname="With Examples" name="This is login scenario 2" time="5.495">
         <system-out><![CDATA[Given Proceed to login page.................................................passed
 When user enters "Admin" and password "admin13".............................passed
 And clicked button..........................................................passed
 ]]></system-out>
     </testcase>
-    <testcase classname="Without Example keyword" name="This is login scenario" time="28.778">
+    <testcase classname="Without Example keyword" name="This is login scenario" time="5.236">
         <system-out><![CDATA[Given Go to login page......................................................passed
 When enter the below credentials............................................passed
 And click login button......................................................passed
 ]]></system-out>
     </testcase>
-    <testcase classname="simple data table" name="This is login scenario" time="66.591">
-        <failure message="Can't convert DataTable to List&lt;java.lang.String&gt;.&#10;Please review these problems:&#10;&#10; - There was a table cell transformer for java.lang.String but the table was too wide to use it.&#10;   Please reduce the table width to use this converter.&#10;&#10; - There was no table entry or table row transformer registered for java.lang.String.&#10;   Please consider registering a table entry or row transformer.&#10;&#10;Note: Usually solving one is enough" type="io.cucumber.datatable.UndefinedDataTableTypeException"><![CDATA[Given You are on the login page.............................................passed
-When You enter the below credentials........................................failed
-And click the login button..................................................skipped
-
-StackTrace:
-io.cucumber.datatable.UndefinedDataTableTypeException: Can't convert DataTable to List<java.lang.String>.
-Please review these problems:
-
- - There was a table cell transformer for java.lang.String but the table was too wide to use it.
-   Please reduce the table width to use this converter.
-
- - There was no table entry or table row transformer registered for java.lang.String.
-   Please consider registering a table entry or row transformer.
-
-Note: Usually solving one is enough
-	at io.cucumber.datatable.UndefinedDataTableTypeException.listNoConverterDefined(UndefinedDataTableTypeException.java:110)
-	at io.cucumber.datatable.DataTableTypeRegistryTableConverter.toList(DataTableTypeRegistryTableConverter.java:144)
-	at io.cucumber.datatable.DataTable.asList(DataTable.java:181)
-	at stepDefinitions.DataTableWithoutHeaderDef.you_enter_the_below_credentials(DataTableWithoutHeaderDef.java:24)
-	at ✽.You enter the below credentials(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/DataTableWithoutHeader.feature:5)
-]]></failure>
+    <testcase classname="simple data table" name="This is login scenario" time="5.234">
+        <system-out><![CDATA[Given You are on the login page.............................................passed
+When You enter the below credentials........................................passed
+And click the login button..................................................passed
+]]></system-out>
     </testcase>
-    <testcase classname="To explain the usage of background" name="To study medicine" time="0.011">
+    <testcase classname="To explain the usage of background" name="To study medicine" time="0.004">
         <system-out><![CDATA[Given The student finished high school......................................passed
 Given the student finished higher secondary.................................passed
 Given the student applied for the medical course............................passed
@@ -49,7 +32,7 @@ When the student cleared the entrance exam..................................pass
 Then the student is eligible for joining any Medical institute..............passed
 ]]></system-out>
     </testcase>
-    <testcase classname="To explain the usage of background" name="To study Engineering" time="0.015">
+    <testcase classname="To explain the usage of background" name="To study Engineering" time="0.002">
         <system-out><![CDATA[Given The student finished high school......................................passed
 Given the student finished higher secondary.................................passed
 Given the student applied for the Engineering course........................passed
@@ -57,170 +40,62 @@ When the student has a sayable cut off......................................pass
 Then the student is eligible for joining any Engineering institute..........passed
 ]]></system-out>
     </testcase>
-    <testcase classname="Explaining Hooks" name="Hook scenario Explanation" time="0.005">
+    <testcase classname="Explaining Hooks" name="Hook scenario Explanation" time="0.001">
         <system-out><![CDATA[Given Thanos has the Inifinity Stones.......................................passed
 When Thanos snaps his fingers...............................................passed
 Then half of the living things died.........................................passed
 ]]></system-out>
     </testcase>
-    <testcase classname="Login feature" name="positive scenario" time="27.063">
-        <failure message="Unable to locate element: Welcome Admin&#10;For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html&#10;Build info: version: '3.11.0', revision: 'e59cfb3', time: '2018-03-11T20:26:55.152Z'&#10;System info: host: 'DESKTOP-H369NVH', ip: '192.168.214.37', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'&#10;Driver info: org.openqa.selenium.firefox.FirefoxDriver&#10;Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 15064, moz:profile: C:\Users\HP\AppData\Local\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}&#10;Session ID: 36aaad70-2408-4072-b9bd-4a574773c3ba&#10;*** Element info: {Using=link text, value=Welcome Admin}" type="org.openqa.selenium.NoSuchElementException"><![CDATA[Given user is on login page.................................................passed
+    <testcase classname="Login feature" name="positive scenario" time="5.701">
+        <system-out><![CDATA[Given user is on login page.................................................passed
 When the user enters the valid username and password........................passed
 And click on the login button...............................................passed
-Then the user should be navigated to home page..............................failed
-
-StackTrace:
-org.openqa.selenium.NoSuchElementException: Unable to locate element: Welcome Admin
-For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.11.0', revision: 'e59cfb3', time: '2018-03-11T20:26:55.152Z'
-System info: host: 'DESKTOP-H369NVH', ip: '192.168.214.37', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'
-Driver info: org.openqa.selenium.firefox.FirefoxDriver
-Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 15064, moz:profile: C:\Users\HP\AppData\Local\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}
-Session ID: 36aaad70-2408-4072-b9bd-4a574773c3ba
-*** Element info: {Using=link text, value=Welcome Admin}
-	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:78)
-	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
-	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:319)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElementByLinkText(RemoteWebDriver.java:373)
-	at org.openqa.selenium.By$ByLinkText.findElement(By.java:246)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:311)
-	at stepDefinitions.LoginSteps.the_user_should_be_navigated_to_home_page(LoginSteps.java:38)
-	at ✽.the user should be navigated to home page(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/Login.feature:8)
-]]></failure>
+Then the user should be navigated to home page..............................passed
+]]></system-out>
     </testcase>
-    <testcase classname="Login feature" name="Negative scenario" time="36.688">
-        <failure message="Unable to locate element: Welcome Admin&#10;For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html&#10;Build info: version: '3.11.0', revision: 'e59cfb3', time: '2018-03-11T20:26:55.152Z'&#10;System info: host: 'DESKTOP-H369NVH', ip: '192.168.214.37', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'&#10;Driver info: org.openqa.selenium.firefox.FirefoxDriver&#10;Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 16472, moz:profile: C:\Users\HP\AppData\Local\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}&#10;Session ID: c1bc5afa-ef32-44ed-9037-0573d9f62051&#10;*** Element info: {Using=link text, value=Welcome Admin}" type="org.openqa.selenium.NoSuchElementException"><![CDATA[Given user is on login page.................................................passed
+    <testcase classname="Login feature" name="Negative scenario" time="5.597">
+        <system-out><![CDATA[Given user is on login page.................................................passed
 When the user enters the valid username and password........................passed
 And click on the login button...............................................passed
-Then the user should be navigated to home page..............................failed
-
-StackTrace:
-org.openqa.selenium.NoSuchElementException: Unable to locate element: Welcome Admin
-For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.11.0', revision: 'e59cfb3', time: '2018-03-11T20:26:55.152Z'
-System info: host: 'DESKTOP-H369NVH', ip: '192.168.214.37', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'
-Driver info: org.openqa.selenium.firefox.FirefoxDriver
-Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 16472, moz:profile: C:\Users\HP\AppData\Local\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}
-Session ID: c1bc5afa-ef32-44ed-9037-0573d9f62051
-*** Element info: {Using=link text, value=Welcome Admin}
-	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:78)
-	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
-	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:319)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElementByLinkText(RemoteWebDriver.java:373)
-	at org.openqa.selenium.By$ByLinkText.findElement(By.java:246)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:311)
-	at stepDefinitions.LoginSteps.the_user_should_be_navigated_to_home_page(LoginSteps.java:38)
-	at ✽.the user should be navigated to home page(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/Login.feature:15)
-]]></failure>
+Then the user should be navigated to home page..............................passed
+]]></system-out>
     </testcase>
-    <testcase classname="This is to test google search" name="Google search scenario" time="24.083">
-        <failure message="Unable to locate element: agni&#10;For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html&#10;Build info: version: '3.11.0', revision: 'e59cfb3', time: '2018-03-11T20:26:55.152Z'&#10;System info: host: 'DESKTOP-H369NVH', ip: '192.168.214.37', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'&#10;Driver info: org.openqa.selenium.firefox.FirefoxDriver&#10;Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 18028, moz:profile: C:\Users\HP\AppData\Local\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}&#10;Session ID: d50d2bcc-ecd2-498a-9cda-fbee12dad95b&#10;*** Element info: {Using=partial link text, value=agni}" type="org.openqa.selenium.NoSuchElementException"><![CDATA[Given user is entering google.co.in.........................................passed
+    <testcase classname="This is to test google search" name="Google search scenario" time="4.255">
+        <system-out><![CDATA[Given user is entering google.co.in.........................................passed
 When user is typing the search term "Agniprasath"...........................passed
 And enters the return key...................................................passed
-Then the user should see the search results.................................failed
-
-StackTrace:
-org.openqa.selenium.NoSuchElementException: Unable to locate element: agni
-For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.11.0', revision: 'e59cfb3', time: '2018-03-11T20:26:55.152Z'
-System info: host: 'DESKTOP-H369NVH', ip: '192.168.214.37', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'
-Driver info: org.openqa.selenium.firefox.FirefoxDriver
-Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 18028, moz:profile: C:\Users\HP\AppData\Local\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}
-Session ID: d50d2bcc-ecd2-498a-9cda-fbee12dad95b
-*** Element info: {Using=partial link text, value=agni}
-	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:78)
-	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
-	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:319)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElementByPartialLinkText(RemoteWebDriver.java:381)
-	at org.openqa.selenium.By$ByPartialLinkText.findElement(By.java:273)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:311)
-	at stepDefinitions.OpenGoogleDefinitions.the_user_should_see_the_search_results(OpenGoogleDefinitions.java:37)
-	at ✽.the user should see the search results(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/OpenGoogle.feature:7)
-]]></failure>
+Then the user should see the search results.................................passed
+]]></system-out>
     </testcase>
-    <testcase classname="Test Tagged Hooks" name="This is First Scenario" time="0.005">
+    <testcase classname="Test Tagged Hooks" name="This is First Scenario" time="0.002">
         <system-out><![CDATA[Given this is the first step................................................passed
 When this is the second step................................................passed
 Then this is the third step.................................................passed
 ]]></system-out>
     </testcase>
-    <testcase classname="Test Tagged Hooks" name="This is Second Scenario" time="0.003">
+    <testcase classname="Test Tagged Hooks" name="This is Second Scenario" time="0.002">
         <system-out><![CDATA[Given this is the first step................................................passed
 When this is the second step................................................passed
 Then this is the third step.................................................passed
 ]]></system-out>
     </testcase>
-    <testcase classname="Test Tagged Hooks" name="This is Third Scenario" time="0.005">
+    <testcase classname="Test Tagged Hooks" name="This is Third Scenario" time="0.001">
         <system-out><![CDATA[Given this is the first step................................................passed
 When this is the second step................................................passed
 Then this is the third step.................................................passed
 ]]></system-out>
     </testcase>
-    <testcase classname="This feature file is to explain expressions" name="This is an expression scenario" time="0.115">
+    <testcase classname="This feature file is to explain expressions" name="This is an expression scenario" time="0.004">
         <system-out><![CDATA[Given I have 1 laptop.......................................................passed
 Given I have a 7.5 CGPA.....................................................passed
 Given "Arya" is elder to "Agni" and "Riya"..................................passed
 ]]></system-out>
     </testcase>
-    <testcase classname="This is the login feature for Orange HRM" name="This is login scenario" time="26.851">
-        <failure message="Unable to locate element: Welcome Admin&#10;For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html&#10;Build info: version: '3.11.0', revision: 'e59cfb3', time: '2018-03-11T20:26:55.152Z'&#10;System info: host: 'DESKTOP-H369NVH', ip: '192.168.214.37', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'&#10;Driver info: org.openqa.selenium.firefox.FirefoxDriver&#10;Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 14880, moz:profile: C:\Users\HP\AppData\Local\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}&#10;Session ID: 7b5e14dd-236b-4fe8-a6de-b86401521b2e&#10;*** Element info: {Using=link text, value=Welcome Admin}" type="org.openqa.selenium.NoSuchElementException"><![CDATA[Given user is on the login page.............................................passed
+    <testcase classname="This is the login feature for Orange HRM" name="This is login scenario" time="5.659">
+        <system-out><![CDATA[Given user is on the login page.............................................passed
 When the user enters the valid credentials "Admin" and "admin123"...........passed
 And clicks the login button.................................................passed
-Then the user should see the home page......................................failed
-
-StackTrace:
-org.openqa.selenium.NoSuchElementException: Unable to locate element: Welcome Admin
-For documentation on this error, please visit: http://seleniumhq.org/exceptions/no_such_element.html
-Build info: version: '3.11.0', revision: 'e59cfb3', time: '2018-03-11T20:26:55.152Z'
-System info: host: 'DESKTOP-H369NVH', ip: '192.168.214.37', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '16'
-Driver info: org.openqa.selenium.firefox.FirefoxDriver
-Capabilities {acceptInsecureCerts: true, browserName: firefox, browserVersion: 98.0, javascriptEnabled: true, moz:accessibilityChecks: false, moz:buildID: 20220304153049, moz:geckodriverVersion: 0.29.1, moz:headless: false, moz:processID: 14880, moz:profile: C:\Users\HP\AppData\Local\T..., moz:shutdownTimeout: 60000, moz:useNonSpecCompliantPointerOrigin: false, moz:webdriverClick: true, pageLoadStrategy: normal, platform: WINDOWS, platformName: WINDOWS, platformVersion: 10.0, proxy: Proxy(), setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify}
-Session ID: 7b5e14dd-236b-4fe8-a6de-b86401521b2e
-*** Element info: {Using=link text, value=Welcome Admin}
-	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
-	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:78)
-	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
-	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
-	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:187)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:122)
-	at org.openqa.selenium.remote.http.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
-	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:158)
-	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:83)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:319)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElementByLinkText(RemoteWebDriver.java:373)
-	at org.openqa.selenium.By$ByLinkText.findElement(By.java:246)
-	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:311)
-	at stepDefinitions.LoginStepDefWithData.the_user_should_see_the_home_page(LoginStepDefWithData.java:35)
-	at ✽.the user should see the home page(file:///C:/Users/HP/git/Cucumber_Learnings/Cucumber_Learnings/featureFiles/loginWithData.feature:6)
-]]></failure>
+Then the user should see the home page......................................passed
+]]></system-out>
     </testcase>
 </testsuite>
