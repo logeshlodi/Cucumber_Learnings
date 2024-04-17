@@ -2,8 +2,9 @@ package runner;
 
 import org.junit.runner.RunWith;
 
-import cucumber.api.CucumberOptions;
-import cucumber.api.junit.Cucumber;
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+
 
 @RunWith(Cucumber.class)
 
@@ -13,10 +14,10 @@ import cucumber.api.junit.Cucumber;
 		dryRun=false,
 		monochrome=true,
 		plugin={"html:report/WebReport", "json:report/jsonreport.json","junit:report/xmlreport.xml"},
-		tags={"@BackgroundExample"}
+		publish=true
+		//tags={"@BackgroundExample"}
 		)
 public class RunnerClass {
-	
 	// it should combine the feature file and the step definition
 	// Runnner define
 }
