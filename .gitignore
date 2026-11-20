@@ -1,1 +1,6 @@
+# Maven build output
 /target/
+
+# Generated Cucumber reports
+/report/
+/CucumberReports
