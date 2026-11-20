@@ -4,3 +4,10 @@
 # Generated Cucumber reports
 /report/
 /CucumberReports
+
+# IDE metadata (each developer can regenerate these locally)
+.classpath
+.project
+.settings/
+.idea/
+*.iml
