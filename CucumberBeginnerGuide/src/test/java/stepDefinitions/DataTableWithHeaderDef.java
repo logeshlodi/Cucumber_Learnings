@@ -28,7 +28,12 @@ public class DataTableWithHeaderDef {
 		// For automatic transformation, change DataTable to one of
 		// List<YourType>, List<List<E>>, List<Map<K,V>> or Map<K,V>.
 		// E,K,V must be a scalar (String, Integer, Date, enum etc)
-
+		
+		 List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+		    for(Map<String, String> row : data){
+		        System.out.println("Username: " + row.get("username") + ", Password: " + row.get("password"));
+		    }
+		   
 		List<Map<String, String>> keyValuePair = dataTable.asMaps(String.class, String.class);
 
 		String userName = keyValuePair.get(0).get("UserName");
