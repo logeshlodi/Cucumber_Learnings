@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<testsuite errors="0" failures="0" name="io.cucumber.core.plugin.JUnitFormatter" skipped="0" tests="15" time="41.833">
+    <testcase classname="With Examples" name="This is login scenario" time="4.366">
+        <system-out><![CDATA[Given Proceed to login page.................................................passed
+When user enters "Admin" and password "admin123"............................passed
+And clicked button..........................................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="With Examples" name="This is login scenario 2" time="5.495">
+        <system-out><![CDATA[Given Proceed to login page.................................................passed
+When user enters "Admin" and password "admin13".............................passed
+And clicked button..........................................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="Without Example keyword" name="This is login scenario" time="5.236">
+        <system-out><![CDATA[Given Go to login page......................................................passed
+When enter the below credentials............................................passed
+And click login button......................................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="simple data table" name="This is login scenario" time="5.234">
+        <system-out><![CDATA[Given You are on the login page.............................................passed
+When You enter the below credentials........................................passed
+And click the login button..................................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="To explain the usage of background" name="To study medicine" time="0.004">
+        <system-out><![CDATA[Given The student finished high school......................................passed
+Given the student finished higher secondary.................................passed
+Given the student applied for the medical course............................passed
+When the student cleared the entrance exam..................................passed
+Then the student is eligible for joining any Medical institute..............passed
+]]></system-out>
+    </testcase>
+    <testcase classname="To explain the usage of background" name="To study Engineering" time="0.002">
+        <system-out><![CDATA[Given The student finished high school......................................passed
+Given the student finished higher secondary.................................passed
+Given the student applied for the Engineering course........................passed
+When the student has a sayable cut off......................................passed
+Then the student is eligible for joining any Engineering institute..........passed
+]]></system-out>
+    </testcase>
+    <testcase classname="Explaining Hooks" name="Hook scenario Explanation" time="0.001">
+        <system-out><![CDATA[Given Thanos has the Inifinity Stones.......................................passed
+When Thanos snaps his fingers...............................................passed
+Then half of the living things died.........................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="Login feature" name="positive scenario" time="5.701">
+        <system-out><![CDATA[Given user is on login page.................................................passed
+When the user enters the valid username and password........................passed
+And click on the login button...............................................passed
+Then the user should be navigated to home page..............................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="Login feature" name="Negative scenario" time="5.597">
+        <system-out><![CDATA[Given user is on login page.................................................passed
+When the user enters the valid username and password........................passed
+And click on the login button...............................................passed
+Then the user should be navigated to home page..............................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="This is to test google search" name="Google search scenario" time="4.255">
+        <system-out><![CDATA[Given user is entering google.co.in.........................................passed
+When user is typing the search term "Agniprasath"...........................passed
+And enters the return key...................................................passed
+Then the user should see the search results.................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="Test Tagged Hooks" name="This is First Scenario" time="0.002">
+        <system-out><![CDATA[Given this is the first step................................................passed
+When this is the second step................................................passed
+Then this is the third step.................................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="Test Tagged Hooks" name="This is Second Scenario" time="0.002">
+        <system-out><![CDATA[Given this is the first step................................................passed
+When this is the second step................................................passed
+Then this is the third step.................................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="Test Tagged Hooks" name="This is Third Scenario" time="0.001">
+        <system-out><![CDATA[Given this is the first step................................................passed
+When this is the second step................................................passed
+Then this is the third step.................................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="This feature file is to explain expressions" name="This is an expression scenario" time="0.004">
+        <system-out><![CDATA[Given I have 1 laptop.......................................................passed
+Given I have a 7.5 CGPA.....................................................passed
+Given "Arya" is elder to "Agni" and "Riya"..................................passed
+]]></system-out>
+    </testcase>
+    <testcase classname="This is the login feature for Orange HRM" name="This is login scenario" time="5.659">
+        <system-out><![CDATA[Given user is on the login page.............................................passed
+When the user enters the valid credentials "Admin" and "admin123"...........passed
+And clicks the login button.................................................passed
+Then the user should see the home page......................................passed
+]]></system-out>
+    </testcase>
+</testsuite>
