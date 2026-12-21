@@ -22,7 +22,7 @@
         <selenium.version>4.55.0</selenium.version>
 
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
-        <maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version>
+        <maven.surefire.plugin.version>3.7.0</maven.surefire.plugin.version>
 
         <!-- Default verification stays deterministic and offline-friendly. -->
         <cucumber.filter.tags>not @ui and not @wip</cucumber.filter.tags>
