@@ -1,59 +1,43 @@
 package io.github.logeshlodi.cucumber.ui;
 
-import io.cucumber.java.After;
-import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * The original external UI lesson, against Selenium's own hosted sample form.
+ * It is tagged {@code @external} and stays out of pull-request CI because it
+ * depends on a public page. The browser comes from the shared
+ * {@link BrowserSession}, like the local Page Object lesson.
+ */
 public class BrowserSteps {
 
-    private WebDriver driver;
-    private WebDriverWait wait;
+    private static final String WEB_FORM = "https://www.selenium.dev/selenium/web/web-form.html";
 
-    @Before(value = "@ui", name = "Start browser")
-    public void startBrowser() {
-        ChromeOptions options = new ChromeOptions();
-        if (Boolean.parseBoolean(System.getProperty("cucumber.ui.headless", "true"))) {
-            options.addArguments("--headless=new");
-        }
-        options.addArguments("--window-size=1440,1000", "--no-sandbox", "--disable-dev-shm-usage");
+    private final BrowserSession session;
 
-        driver = new ChromeDriver(options);
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-    }
-
-    @After(value = "@ui", name = "Close browser")
-    public void closeBrowser() {
-        if (driver != null) {
-            driver.quit();
-        }
+    public BrowserSteps(BrowserSession session) {
+        this.session = session;
     }
 
     @Given("the Selenium sample web form")
     public void theSeleniumSampleWebForm() {
-        driver.get("https://www.selenium.dev/selenium/web/web-form.html");
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("my-text")));
+        session.driver().get(WEB_FORM);
+        session.await().until(ExpectedConditions.visibilityOfElementLocated(By.name("my-text")));
     }
 
     @When("I submit the web form with {string}")
     public void iSubmitTheWebFormWith(String value) {
-        driver.findElement(By.name("my-text")).sendKeys(value);
-        driver.findElement(By.cssSelector("button")).click();
+        session.driver().findElement(By.name("my-text")).sendKeys(value);
+        session.driver().findElement(By.cssSelector("button")).click();
     }
 
     @Then("the web form confirms receipt")
     public void theWebFormConfirmsReceipt() {
-        assertTrue(wait.until(ExpectedConditions.textToBe(By.id("message"), "Received!")));
+        assertTrue(session.await().until(ExpectedConditions.textToBe(By.id("message"), "Received!")));
     }
 }

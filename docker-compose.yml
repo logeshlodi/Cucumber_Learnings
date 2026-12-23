@@ -1,0 +1,31 @@
+# Selenium Grid for the @ui lessons. Start one browser at a time: both use
+# host networking, so they would fight over the same ports.
+#
+#   docker compose up -d chrome            # or: docker compose up -d firefox
+#   ./mvnw test -Pui-local -Dcucumber.ui.remote.url=http://localhost:4444
+#   ./mvnw test -Pui-local -Dcucumber.ui.remote.url=http://localhost:4444 -Dcucumber.ui.browser=firefox
+#   docker compose down
+#
+# Host networking lets the browser inside the container open the practice
+# site that the test JVM serves on localhost. It works on Linux and in
+# GitHub Actions. On Docker Desktop (Windows, macOS), turn on host networking
+# under Settings, Resources, Network first.
+#
+# Watch the browser live at http://localhost:7900 (the image's local viewer;
+# its documented default password is "secret").
+services:
+  chrome:
+    image: selenium/standalone-chrome:latest
+    network_mode: host
+    shm_size: 2gb
+    environment:
+      SE_NODE_MAX_SESSIONS: "4"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+
+  firefox:
+    image: selenium/standalone-firefox:latest
+    network_mode: host
+    shm_size: 2gb
+    environment:
+      SE_NODE_MAX_SESSIONS: "4"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"

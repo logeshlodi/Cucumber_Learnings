@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cucumber Learnings practice site</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 40rem; }
+    [hidden] { display: none !important; }
+    label { display: block; margin-top: 0.75rem; }
+    .error { color: #b00020; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #999; padding: 0.25rem 0.75rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <!--
+    A small, local practice page for the @ui lessons. It is served from the
+    test classpath by the JDK's built-in file server, so the UI lessons need
+    no public demo site and behave the same on every run.
+  -->
+  <main>
+    <section id="login" aria-labelledby="login-heading">
+      <h1 id="login-heading">Sign in</h1>
+      <form id="login-form" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" data-test="username">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" data-test="password">
+        <p><button type="submit" data-test="login-button">Sign in</button></p>
+        <p id="login-error" class="error" role="alert" data-test="login-error" hidden></p>
+      </form>
+    </section>
+
+    <section id="dashboard" aria-labelledby="dashboard-heading" hidden>
+      <h1 id="dashboard-heading" data-test="dashboard-heading">Dashboard</h1>
+      <p>Welcome, <span data-test="welcome-name"></span>.</p>
+      <table data-test="course-table">
+        <thead><tr><th>Course</th><th>Level</th></tr></thead>
+        <tbody>
+          <tr><td>Gherkin basics</td><td>Beginner</td></tr>
+          <tr><td>Hooks and order</td><td>Intermediate</td></tr>
+          <tr><td>Parallel runs</td><td>Advanced</td></tr>
+        </tbody>
+      </table>
+      <p><button type="button" data-test="logout-button">Sign out</button></p>
+    </section>
+  </main>
+
+  <script>
+    // Public demo pair, the same one the offline login lesson uses. Not a secret.
+    const DEMO_USER = 'Admin';
+    const DEMO_PASSWORD = 'admin123';
+
+    const form = document.getElementById('login-form');
+    const error = document.getElementById('login-error');
+    const login = document.getElementById('login');
+    const dashboard = document.getElementById('dashboard');
+
+    function showError(message) {
+      error.textContent = message;
+      error.hidden = false;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const username = form.username.value.trim();
+      const password = form.password.value;
+      if (!username || !password) {
+        showError('Username and password are required');
+        return;
+      }
+      // A short delay, like a real server round trip, so the lesson needs a proper wait.
+      setTimeout(() => {
+        if (username === DEMO_USER && password === DEMO_PASSWORD) {
+          error.hidden = true;
+          document.querySelector('[data-test="welcome-name"]').textContent = username;
+          login.hidden = true;
+          dashboard.hidden = false;
+        } else {
+          showError('Invalid credentials');
+        }
+      }, 300);
+    });
+
+    document.querySelector('[data-test="logout-button"]').addEventListener('click', () => {
+      form.reset();
+      dashboard.hidden = true;
+      login.hidden = false;
+    });
+  </script>
+</body>
+</html>
