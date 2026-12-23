@@ -10,11 +10,21 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch cancels the older run, so CI minutes go to the latest code.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
-    name: Maven verify (Java 25)
-    runs-on: ubuntu-latest
+    name: Maven verify (Java 25, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux matches most CI servers; Windows proves mvnw.cmd and the paths work for local learners.
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - name: Check out source
@@ -27,17 +37,26 @@ jobs:
           java-version-file: .java-version
           cache: maven
 
-      - name: Make Maven Wrapper executable
-        run: chmod +x mvnw
+      - name: Verify deterministic Cucumber lessons (Linux)
+        if: runner.os != 'Windows'
+        run: |
+          chmod +x mvnw
+          ./mvnw --batch-mode --no-transfer-progress verify
 
-      - name: Verify deterministic Cucumber lessons
-        run: ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Verify deterministic Cucumber lessons (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: mvnw.cmd --batch-mode --no-transfer-progress verify
+
+      - name: Run the same lessons in parallel
+        if: runner.os != 'Windows'
+        run: ./mvnw --batch-mode --no-transfer-progress -Pparallel test
 
       - name: Upload Cucumber reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: cucumber-reports-java-25
+          name: cucumber-reports-java-25-${{ matrix.os }}
           path: |
             target/cucumber-reports/
             target/surefire-reports/

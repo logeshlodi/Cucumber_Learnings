@@ -23,6 +23,11 @@
 
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <maven.surefire.plugin.version>3.7.0</maven.surefire.plugin.version>
+        <maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
+
+        <!-- The lowest Java and Maven versions the build accepts. -->
+        <minimum.java.version>25</minimum.java.version>
+        <minimum.maven.version>3.9.0</minimum.maven.version>
 
         <!-- Default verification stays deterministic and offline-friendly. -->
         <cucumber.filter.tags>not @ui and not @wip</cucumber.filter.tags>
@@ -77,6 +82,12 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
+        <!--
+            Jackson does two jobs here: the Doc String lesson parses JSON with it, and
+            Cucumber 8 looks for jackson-databind plus jackson-datatype-jdk8 at runtime to
+            write its html, json and junit reports ("Cucumber needs a JSON library to write
+            reports" if either is missing). Keep both on the same version.
+        -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
@@ -101,12 +112,45 @@
 
     <build>
         <plugins>
+            <!-- Fail fast with a clear message on an old JDK or Maven instead of a confusing compile error. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>${maven.enforcer.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>enforce-build-environment</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[${minimum.java.version},)</version>
+                                    <message>This learning project needs Java ${minimum.java.version} or newer (see .java-version).</message>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[${minimum.maven.version},)</version>
+                                    <message>Use the Maven Wrapper (./mvnw or mvnw.cmd), or Maven ${minimum.maven.version} or newer.</message>
+                                </requireMavenVersion>
+                                <dependencyConvergence/>
+                                <banDuplicatePomDependencyVersions/>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven.compiler.plugin.version}</version>
                 <configuration>
                     <release>${maven.compiler.release}</release>
+                    <compilerArgs>
+                        <!-- Show deprecated and unchecked API use so it gets fixed, not hidden. -->
+                        <arg>-Xlint:deprecation</arg>
+                        <arg>-Xlint:unchecked</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>
