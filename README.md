@@ -39,14 +39,19 @@ Reports are written to `target/cucumber-reports/` and Surefire results to `targe
 | 01 | Gherkin fundamentals | `01-basics/gherkin-basics.feature` | Features, scenarios, tags and readable Given/When/Then |
 | 01 | Background and keywords | `01-basics/background-and-step-keywords.feature` | Shared Background steps, And, But and the `*` keyword |
 | 02 | Cucumber Expressions | `02-expressions/cucumber-expressions.feature` | `{int}`, `{double}`, `{word}`, `{string}`, optional text, alternatives and a custom `@ParameterType` |
+| 02 | Regex and custom types | `02-expressions/regular-expressions-and-custom-types.feature` | Anchored regex steps, a two-group `{money}` type, the anonymous `{}` parameter and `@DefaultParameterTransformer` |
 | 03 | Outlines and tables | `03-data/scenario-outlines-and-datatables.feature` | Examples and `@DataTableType` mapping rows to a Java record |
 | 03 | Data table shapes | `03-data/data-table-shapes-and-login.feature` | Tables as lists, lists of maps and key/value maps; tagged Examples blocks |
+| 03 | Transpose and the table API | `03-data/transpose-and-table-api.feature` | `@Transpose`, default entry and cell transformers, the `DataTable` API, `DataTable.diff` and `assertAll` soft checks |
 | 04 | Hooks and attachments | `04-hooks/tags-hooks-and-attachments.feature` | Named, conditional hooks and report attachments |
 | 04 | Hook kinds and order | `04-hooks/hook-kinds-and-order.feature` | `@BeforeAll`, `@BeforeStep`, tag expressions on hooks, and Before/After order |
 | 05 | Rules and Doc Strings | `05-documentation/rules-and-docstrings.feature` | `Rule:` blocks and typed JSON Doc Strings with `@DocStringType` |
+| 05 | Doc String content types | `05-documentation/docstring-content-types.feature` | Plain-text Doc Strings, choosing a converter by content type, a Background inside a Rule, and XXE-safe XML parsing |
 | 06 | Scenario state | `06-state/dependency-injection.feature` | Constructor injection and scenario-scoped state with PicoContainer |
 | 07 | AI quality | `07-ai/responsible-ai.feature` | Deterministic BDD contracts for redaction and human review, no API key needed |
 | 08 | UI automation | `08-ui/selenium-web-form.feature` | A tagged, headless Selenium sample, excluded from default CI |
+| 09 | Gherkin in other languages | `09-i18n/gherkin-en-francais.feature` | `# language: fr`, translated keywords and `io.cucumber.java.fr` annotations |
+| 10 | Tag expressions and status | `10-tags-and-status/tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
 
 The login lessons use an in-memory demo service with the public OrangeHRM demo pair (`Admin` / `admin123`), so they run offline. For a full Page Object UI framework, see [ui_automation_cucumber](https://github.com/logeshlodi/ui_automation_cucumber).
 
@@ -69,6 +74,12 @@ The feature files live under `src/test/resources/features/`, with matching Java 
 
 # Run every lesson, including the optional UI scenario
 .\mvnw.cmd verify -Pall
+
+# See a pending step: the @wip scenario fails on purpose until it is automated
+.\mvnw.cmd test "-Dcucumber.filter.tags=@wip"
+
+# Check that every step has glue without running anything
+.\mvnw.cmd test -Pall "-Dcucumber.execution.dry-run=true"
 ```
 
 `@ui` scenarios use a public Selenium demonstration page and are excluded from regular verification to keep the normal learning path fast and reliable. Selenium Manager manages the browser driver automatically; the test process ignores stale driver binaries on `PATH` so it can resolve a browser-matched driver.
