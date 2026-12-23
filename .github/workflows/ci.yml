@@ -52,6 +52,16 @@ jobs:
         if: runner.os != 'Windows'
         run: ./mvnw --batch-mode --no-transfer-progress -Pparallel test
 
+      # After a green run there is nothing to re-run; this proves both scripts start cleanly.
+      - name: Check the rerun script (Linux)
+        if: runner.os != 'Windows'
+        run: bash scripts/rerun-failed.sh
+
+      - name: Check the rerun script (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\scripts\rerun-failed.ps1
+
       - name: Upload Cucumber reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -60,5 +70,96 @@ jobs:
           path: |
             target/cucumber-reports/
             target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  ui-local:
+    name: UI lessons, local Chrome (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Both runner images ship Chrome; the practice site is served by the test JVM, so no internet page is needed.
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version-file: .java-version
+          cache: maven
+
+      - name: Run the Page Object lesson on the local practice site (Linux)
+        if: runner.os != 'Windows'
+        run: |
+          chmod +x mvnw
+          ./mvnw -B -ntp -Pui-local test
+
+      - name: Run the Page Object lesson on the local practice site (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: mvnw.cmd -B -ntp -Pui-local test
+
+      - name: Upload UI reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cucumber-ui-local-reports-${{ matrix.os }}
+          path: target/cucumber-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  ui-grid:
+    name: UI lessons on Selenium Grid in Docker (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version-file: .java-version
+          cache: maven
+
+      - name: Start the ${{ matrix.browser }} Grid
+        run: |
+          docker compose up -d ${{ matrix.browser }}
+          for attempt in $(seq 1 60); do
+            if curl -s http://localhost:4444/status | grep -q '"ready": *true'; then echo "Grid is ready"; exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - name: Run the UI lessons in parallel on the Grid
+        run: |
+          chmod +x mvnw
+          ./mvnw -B -ntp -Pui-local -Pparallel test \
+            -Dcucumber.ui.remote.url=http://localhost:4444 \
+            -Dcucumber.ui.browser=${{ matrix.browser }}
+
+      - name: Stop the Grid
+        if: always()
+        run: docker compose down
+
+      - name: Upload Grid reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cucumber-ui-grid-reports-${{ matrix.browser }}
+          path: target/cucumber-reports/
           if-no-files-found: warn
           retention-days: 14

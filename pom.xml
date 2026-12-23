@@ -35,6 +35,10 @@
         <cucumber.execution.parallel.config.strategy>fixed</cucumber.execution.parallel.config.strategy>
         <cucumber.execution.parallel.config.fixed.parallelism>4</cucumber.execution.parallel.config.fixed.parallelism>
         <cucumber.ui.headless>true</cucumber.ui.headless>
+        <!-- chrome, firefox or edge. -->
+        <cucumber.ui.browser>chrome</cucumber.ui.browser>
+        <!-- A Selenium Grid URL such as http://localhost:4444; leave blank to start the browser locally. -->
+        <cucumber.ui.remote.url></cucumber.ui.remote.url>
     </properties>
 
     <dependencyManagement>
@@ -174,6 +178,8 @@
                         <cucumber.execution.parallel.config.strategy>${cucumber.execution.parallel.config.strategy}</cucumber.execution.parallel.config.strategy>
                         <cucumber.execution.parallel.config.fixed.parallelism>${cucumber.execution.parallel.config.fixed.parallelism}</cucumber.execution.parallel.config.fixed.parallelism>
                         <cucumber.ui.headless>${cucumber.ui.headless}</cucumber.ui.headless>
+                        <cucumber.ui.browser>${cucumber.ui.browser}</cucumber.ui.browser>
+                        <cucumber.ui.remote.url>${cucumber.ui.remote.url}</cucumber.ui.remote.url>
                     </systemPropertyVariables>
                     <environmentVariables>
                         <!-- Let Selenium Manager resolve a matching driver instead of using a stale PATH entry. -->
@@ -194,6 +200,13 @@
             <id>ui</id>
             <properties>
                 <cucumber.filter.tags>@ui and not @wip</cucumber.filter.tags>
+            </properties>
+        </profile>
+        <profile>
+            <!-- UI lessons that need a browser but no internet: the local practice site. -->
+            <id>ui-local</id>
+            <properties>
+                <cucumber.filter.tags>@ui and @local and not @wip</cucumber.filter.tags>
             </properties>
         </profile>
         <profile>

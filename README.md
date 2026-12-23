@@ -49,7 +49,8 @@ Reports are written to `target/cucumber-reports/` and Surefire results to `targe
 | 05 | Doc String content types | `05-documentation/docstring-content-types.feature` | Plain-text Doc Strings, choosing a converter by content type, a Background inside a Rule, and XXE-safe XML parsing |
 | 06 | Scenario state | `06-state/dependency-injection.feature` | Constructor injection and scenario-scoped state with PicoContainer |
 | 07 | AI quality | `07-ai/responsible-ai.feature` | Deterministic BDD contracts for redaction and human review, no API key needed |
-| 08 | UI automation | `08-ui/selenium-web-form.feature` | A tagged, headless Selenium sample, excluded from default CI |
+| 08 | Page Object UI lesson | `08-ui/page-object-login.feature` | Page Objects with a fluent API, `data-test` locators, explicit waits, a browser per scenario through PicoContainer, screenshots on failure |
+| 08 | External UI sample | `08-ui/selenium-web-form.feature` | Selenium's hosted sample form, tagged `@external` and kept out of pull-request CI |
 | 09 | Gherkin in other languages | `09-i18n/gherkin-en-francais.feature` | `# language: fr`, translated keywords and `io.cucumber.java.fr` annotations |
 | 10 | Tag expressions and status | `10-tags-and-status/tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
 
@@ -69,10 +70,13 @@ The feature files live under `src/test/resources/features/`, with matching Java 
 # Run deterministic scenarios concurrently
 .\mvnw.cmd verify -Pparallel
 
-# Run the optional Selenium lesson locally or from its manual GitHub workflow
+# Run the UI lessons that use the local practice site (needs Chrome, not the internet)
+.\mvnw.cmd verify -Pui-local
+
+# Run every UI lesson, including the external sample page
 .\mvnw.cmd verify -Pui
 
-# Run every lesson, including the optional UI scenario
+# Run every lesson, including all UI scenarios
 .\mvnw.cmd verify -Pall
 
 # See a pending step: the @wip scenario fails on purpose until it is automated
@@ -82,7 +86,82 @@ The feature files live under `src/test/resources/features/`, with matching Java 
 .\mvnw.cmd test -Pall "-Dcucumber.execution.dry-run=true"
 ```
 
-`@ui` scenarios use a public Selenium demonstration page and are excluded from regular verification to keep the normal learning path fast and reliable. Selenium Manager manages the browser driver automatically; the test process ignores stale driver binaries on `PATH` so it can resolve a browser-matched driver.
+`@ui` scenarios need a browser, so the default `verify` leaves them out and stays fast on any machine. CI runs the `@ui @local` ones separately. Selenium Manager manages the browser driver automatically; the test process ignores stale driver binaries on `PATH` so it can resolve a browser-matched driver.
+
+## Enterprise practice
+
+### UI lessons without a public website
+
+`@ui @local` scenarios open a practice page from `src/test/resources/practice-site/`, served on a free localhost port by the file server built into the JDK. They need a browser but no internet, so CI runs them on every pull request.
+
+```powershell
+# Local Chrome, headless (Selenium Manager downloads the matching driver)
+.\mvnw.cmd test -Pui-local
+
+# Watch the browser, or switch browser
+.\mvnw.cmd test -Pui-local "-Dcucumber.ui.headless=false"
+.\mvnw.cmd test -Pui-local "-Dcucumber.ui.browser=firefox"
+```
+
+| Setting | System property | Environment variable | Default |
+| --- | --- | --- | --- |
+| Browser | `cucumber.ui.browser` | `UI_BROWSER` | `chrome` (also `firefox`, `edge`) |
+| Headless | `cucumber.ui.headless` | `UI_HEADLESS` | `true` |
+| Selenium Grid | `cucumber.ui.remote.url` | `SELENIUM_REMOTE_URL` | blank, so the browser starts locally |
+
+How the UI code is built, under `src/test/java/io/github/logeshlodi/cucumber/ui/`:
+
+- `BrowserType`: one enum constant per browser (Strategy pattern).
+- `DriverFactory`: reads the settings and returns a local or remote driver (Factory pattern). No implicit wait; every wait is explicit.
+- `BrowserSession`: one browser per scenario, injected by PicoContainer, instead of a `static` or `ThreadLocal` driver. Parallel scenarios each get their own browser.
+- `pages/LoginPage` and `pages/DashboardPage`: Page Objects whose methods return the next page, so steps read like the user journey.
+- `UiHooks`: attaches a screenshot and the page URL to the Cucumber report when a scenario fails, then quits the browser.
+
+For a full UI framework (configuration files, logging, many more page types), see [ui_automation_cucumber](https://github.com/logeshlodi/ui_automation_cucumber).
+
+### Selenium Grid in Docker
+
+```bash
+docker compose up -d chrome                     # or: docker compose up -d firefox
+./mvnw test -Pui-local -Pparallel -Dcucumber.ui.remote.url=http://localhost:4444
+./mvnw test -Pui-local -Dcucumber.ui.remote.url=http://localhost:4444 -Dcucumber.ui.browser=firefox
+docker compose down
+```
+
+The Grid containers use host networking so the browser can reach the practice site on `localhost`. That works on Linux and in GitHub Actions; on Docker Desktop, turn on host networking in its settings first. Watch the browser at http://localhost:7900.
+
+### Run the whole suite in a container
+
+No local JDK needed, only Docker:
+
+```bash
+docker run --rm -v "$PWD":/work -w /work -v ~/.m2:/root/.m2 eclipse-temurin:25-jdk ./mvnw -B verify
+```
+
+### Re-run only the failed scenarios
+
+The `rerun` plugin writes `target/cucumber-reports/rerun.txt` after every run, one `file.feature:line` per failed scenario.
+
+```powershell
+.\scripts\rerun-failed.ps1        # Windows
+```
+
+```bash
+scripts/rerun-failed.sh            # macOS and Linux
+```
+
+A re-run helps you tell a real failure from a flaky one. It is not a fix: a scenario that only passes on the second try still needs its cause found.
+
+### Reports
+
+| Report | Path | Use |
+| --- | --- | --- |
+| Cucumber HTML | `target/cucumber-reports/cucumber.html` | Open in a browser; shows steps, attachments and failure screenshots |
+| Cucumber JSON | `target/cucumber-reports/cucumber.json` | Input for third-party dashboards |
+| JUnit XML | `target/cucumber-reports/cucumber.xml` and `target/surefire-reports/` | CI test tabs (GitHub, Jenkins, Azure DevOps) |
+| Rerun list | `target/cucumber-reports/rerun.txt` | The failed scenarios, for `scripts/rerun-failed` |
+
+CI uploads these as build artifacts for 14 days.
 
 ## Responsible AI lesson
 
@@ -91,7 +170,8 @@ The AI examples are deliberately deterministic: they teach how to express safety
 ## Automation
 
 - `Verify learning scenarios` runs on pushes and pull requests to `main` on Linux and Windows, caches Maven dependencies, runs `mvnw verify` (and the parallel profile on Linux), and uploads test reports.
-- `Optional UI smoke test` is manual-only because it uses a browser and an external page.
+- The same workflow runs the local UI lessons on Chrome (Linux and Windows) and on a Dockerised Selenium Grid with Chrome and Firefox.
+- `Optional UI smoke test` is manual-only because it opens Selenium's hosted sample page.
 - Dependabot checks Maven and GitHub Actions dependencies weekly.
 
 ## Contributing a new lesson
