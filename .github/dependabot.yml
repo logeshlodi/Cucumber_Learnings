@@ -5,9 +5,17 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # One pull request for all minor and patch updates keeps the review queue short;
+    # major versions still arrive one by one, because they can break lessons.
+    groups:
+      maven-minor-and-patch:
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]

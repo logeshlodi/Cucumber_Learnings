@@ -1,0 +1,32 @@
+# Changelog
+
+Notable changes to this learning repository. Dates are when the change reached `main`.
+
+## 3.0.0 (December 2026): modernization in four phases
+
+### Phase 4: documentation and repository hygiene
+- `docs/`: learning roadmap, interview preparation for every topic, enterprise notes, setup and troubleshooting guide, validation report.
+- `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, `CODEOWNERS`, grouped Dependabot updates, VS Code extension recommendations.
+
+### Phase 3: enterprise practice
+- Offline Page Object UI lesson on a practice site served by the JDK.
+- `BrowserType` strategy, `DriverFactory` (local or Selenium Grid; Chrome, Firefox, Edge), browser per scenario, screenshots on failure.
+- Selenium Grid in Docker, CI jobs for local Chrome (Linux, Windows) and the Grid (Chrome, Firefox).
+- Rerun plugin and `scripts/rerun-failed.sh` / `.ps1`.
+
+### Phase 2: the remaining core Cucumber concepts
+- Regular expression steps, multi-group parameter types, the anonymous `{}` parameter, default transformers.
+- `@Transpose`, the `DataTable` API, `DataTable.diff`, cell types.
+- Doc String content types, Backgrounds inside Rules, XXE-safe XML parsing.
+- Gherkin in French, tag expressions, a pending `@wip` step.
+
+### Phase 1: foundation
+- Maven Enforcer for Java 25+ and Maven 3.9+, compiler lint warnings.
+- CI on Linux and Windows plus the parallel profile.
+- Restored the Background, data table, login and hook lessons with real assertions.
+
+## 2.0.0 (November 2026)
+- Rewritten as a modern Cucumber-JVM 8 learning lab on Java 25, JUnit 6 and the JUnit Platform, with PicoContainer, typed Doc Strings, a responsible-AI lesson and GitHub Actions.
+
+## 1.x (2019 to 2024)
+- Original Cucumber 4 and 6 examples with JUnit 4, OrangeHRM and Google UI steps, and committed reports.

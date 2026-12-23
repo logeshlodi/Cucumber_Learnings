@@ -1,0 +1,68 @@
+# Interview prep: UI automation with Cucumber and Selenium
+
+Covers lesson 08 (Page Object UI lesson and the external sample).
+
+## Beginner
+
+**What is the Page Object Model?**
+One class per page or component that owns its locators and offers intent-level methods (`signInAs`). Steps call those methods and never touch locators, so a markup change is fixed in one place.
+
+**Implicit vs explicit waits?**
+An implicit wait applies to every `findElement`; an explicit wait (`WebDriverWait` with `ExpectedConditions`) waits for one condition. Do not mix them: the timeouts combine unpredictably. This project sets the implicit wait to zero.
+
+**How does Selenium 4 find the browser driver?**
+Selenium Manager, built into Selenium since 4.6, detects the browser and downloads a matching driver. WebDriverManager and checked-in driver binaries are no longer needed.
+
+## Intermediate
+
+**How do you choose locators?**
+Prefer dedicated test attributes (`data-test`), then IDs and names, then CSS. Avoid XPath tied to layout. The practice site uses `data-test` throughout.
+
+**How do you run UI scenarios in parallel safely?**
+One browser per scenario through dependency injection (`BrowserSession`), no static driver, and independent test data. Then `cucumber.execution.parallel.enabled=true` with a fixed thread count.
+
+**How do you attach evidence on failure?**
+An `@After("@ui")` hook checks `scenario.isFailed()` and calls `scenario.attach(png, "image/png", name)`. The HTML report then shows the screenshot. See `UiHooks`.
+
+**What is a fluent Page Object API?**
+Methods return a page object (the same one, or the next page), so code reads `loginPage.open(url).signInAs(user, pass).welcomeName()`.
+
+## Advanced
+
+**How do you support several browsers and a Grid without `if` chains?**
+A Strategy (here the `BrowserType` enum) per browser, and a Factory (`DriverFactory`) that reads configuration and returns a local or `RemoteWebDriver`. The same tests then run on local Chrome, Firefox on a Grid, or a cloud provider.
+
+**Why use a local practice site instead of public demo sites?**
+Public demos go down, change markup, rate-limit and add network flakiness. A page in the repository gives deterministic runs in CI and offline, and still teaches real browser skills. Keep a separate `@external` smoke test for real-world exposure.
+
+**How do you make a Dockerised browser reach an app on the host?**
+Host networking (`network_mode: host` on Linux), or `host.docker.internal` on Docker Desktop, or run the app in the same Docker network. This project uses host networking.
+
+**When should UI tests not use Cucumber?**
+When nobody outside the automation team reads the scenarios. Then plain JUnit or TestNG with page objects is less code. Cucumber earns its cost when the feature files are shared specifications.
+
+## Real enterprise scenarios
+
+- A bank runs 40 `@smoke` UI journeys on every pull request against a Selenium Grid in Kubernetes, and 1,500 regression scenarios nightly in parallel across Chrome, Firefox and Edge.
+- A flaky suite is fixed by removing `Thread.sleep`, deleting the implicit wait, moving to `data-test` locators and giving each scenario its own browser.
+
+## Common mistakes
+
+- `Thread.sleep` instead of explicit waits.
+- Assertions inside page objects, so a page cannot be used for negative checks.
+- One shared browser for the whole run: fast until the first test leaves it in a bad state.
+- Locators copied into step definitions.
+
+## Performance and security considerations
+
+- Start the browser lazily so non-UI scenarios never open one (`BrowserSession.driver()`).
+- Run headless in CI; use a Grid to scale out.
+- Read credentials from environment variables or a secret store; this project's demo pair is public by design.
+
+## Official documentation
+
+- Selenium documentation: https://www.selenium.dev/documentation/
+- Waits: https://www.selenium.dev/documentation/webdriver/waits/
+- Selenium Manager: https://www.selenium.dev/documentation/selenium_manager/
+- Selenium Grid: https://www.selenium.dev/documentation/grid/
+- Docker Selenium images: https://github.com/SeleniumHQ/docker-selenium
