@@ -4,6 +4,7 @@
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Cucumber 8.1.0](https://img.shields.io/badge/Cucumber--JVM-8.1.0-brightgreen)
 ![Selenium 4.55.0](https://img.shields.io/badge/Selenium-4.55.0-43B02A)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A modern, runnable learning lab for Behaviour-Driven Development (BDD) with Java and Cucumber-JVM. It favours small, deterministic examples so that `mvn verify` proves something useful locally and in CI.
 
@@ -228,3 +229,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: one concept per feature file i
 ## Future enhancements
 
 An offline API testing lesson, a Spring dependency-injection variant, and Allure reports are next on the list; see the [validation report](docs/validation-report.md#future-improvements).
+
+## License
+
+[MIT](LICENSE). You may use, copy and adapt these examples, keeping the copyright notice.

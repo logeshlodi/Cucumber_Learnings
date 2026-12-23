@@ -10,6 +10,14 @@
     <version>3.0.0-SNAPSHOT</version>
     <name>Cucumber Learnings</name>
     <description>A modern, runnable Cucumber-JVM learning project.</description>
+    <url>https://github.com/logeshlodi/Cucumber_Learnings</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>

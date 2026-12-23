@@ -6,6 +6,7 @@ Notable changes to this learning repository. Dates are when the change reached `
 
 ### Phase 4: documentation and repository hygiene
 - `docs/`: learning roadmap, interview preparation for every topic, enterprise notes, setup and troubleshooting guide, validation report.
+- MIT licence (`LICENSE`, and `<licenses>` in `pom.xml`).
 - `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, `CODEOWNERS`, grouped Dependabot updates, VS Code extension recommendations.
 
 ### Phase 3: enterprise practice

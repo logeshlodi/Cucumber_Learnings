@@ -11,7 +11,7 @@ Modernization of Cucumber_Learnings, December 23, 2026. Phases 1 to 4 (pull requ
 | Enterprise readiness | 50 | 85 | Page Objects, browser strategy and factory, Grid, Docker, parallel, rerun, failure evidence; no Allure or cloud grid |
 | Interview readiness | 20 | 90 | Six interview files with three levels of questions, scenarios, mistakes and official links |
 | Code quality | 75 | 92 | Every Then asserts; no static mutable state except the read-only practice server |
-| Maintainability | 70 | 90 | Enforcer, Dependabot groups, templates, contributing guide |
+| Maintainability | 70 | 90 | Enforcer, Dependabot groups, templates, contributing guide, MIT licence |
 | Documentation quality | 55 | 92 | README, roadmap, enterprise notes, setup and troubleshooting, this report |
 
 The scores are a reviewer's judgement against the goals in the modernization brief, not a tool's output.
@@ -110,14 +110,13 @@ Removed: nothing. Deprecated libraries in use: none. Not added on purpose: WebDr
 
 | Level | Item | Mitigation |
 | --- | --- | --- |
-| High | No licence file, so others may not legally reuse the code | Owner to choose a licence |
 | Medium | Grid images use `:latest`, so a new Selenium image could change behaviour without a commit | Pin image tags when stability matters more than freshness |
 | Medium | The `@external` lesson depends on selenium.dev | Kept out of PR CI; manual workflow only |
 | Low | Edge path untested | Add an Edge Grid job if Edge becomes important |
-| Low | Git history holds the 2019 code from another account and the public OrangeHRM demo login | Nothing secret; mention it if the repository is ever relicensed |
+| Low | Git history holds the 2019 code from another account and the public OrangeHRM demo login | Nothing secret; none of the 2019 code is in the current files, which the MIT licence (added in phase 4) covers |
 
 ## Future improvements
 
-- **High priority:** add a licence.
+- **High priority:** none open.
 - **Medium priority:** an API testing lesson (REST Assured with a local WireMock or JDK HTTP server, so it stays offline); a Spring dependency-injection variant; Allure reports once an Allure adapter for Cucumber 8 is confirmed.
 - **Nice to have:** a Jackson 3 migration lesson; an Edge Grid job; macOS in the CI matrix; accessibility checks on the practice site.
