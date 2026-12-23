@@ -1,0 +1,32 @@
+name: Broken example
+description: A lesson does not compile, fails, or its explanation is wrong.
+labels: [bug]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson
+      description: Feature file or class, for example 03-data/transpose-and-table-api.feature
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The command you ran and the output or error you saw.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `java -version`, your operating system, and the browser if it is a UI lesson.
+    validations:
+      required: true

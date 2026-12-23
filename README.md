@@ -1,8 +1,36 @@
 # Cucumber Learnings
 
 [![Verify learning scenarios](https://github.com/logeshlodi/Cucumber_Learnings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/Cucumber_Learnings/actions/workflows/ci.yml)
+![Java 25](https://img.shields.io/badge/Java-25-blue)
+![Cucumber 8.1.0](https://img.shields.io/badge/Cucumber--JVM-8.1.0-brightgreen)
+![Selenium 4.55.0](https://img.shields.io/badge/Selenium-4.55.0-43B02A)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A modern, runnable learning lab for Behaviour-Driven Development (BDD) with Java and Cucumber-JVM. It favours small, deterministic examples so that `mvn verify` proves something useful locally and in CI.
+
+## Learning objectives
+
+By the end of the path you can:
+
+- write readable Gherkin with Backgrounds, Rules, Outlines, tables and Doc Strings;
+- bind steps with Cucumber Expressions, regular expressions and custom parameter types;
+- convert tables and Doc Strings into Java objects, and compare tables;
+- control set-up and clean-up with every hook kind, in a known order;
+- share scenario state through dependency injection, safely in parallel;
+- select scenarios with tag expressions and understand pending and undefined steps;
+- build a Page Object UI suite that runs locally, on a Selenium Grid and in CI;
+- explain the trade-offs of all of the above in an interview.
+
+## Documentation
+
+| Guide | What it covers |
+| --- | --- |
+| [Learning roadmap](docs/learning-roadmap.md) | The lessons in order, with an exercise for each |
+| [Interview preparation](docs/interview-prep/README.md) | Beginner to advanced questions with answers, per topic |
+| [Enterprise notes](docs/enterprise-notes.md) | Why each approach is used, when not to, and its trade-offs |
+| [Setup and troubleshooting](docs/setup-and-troubleshooting.md) | Prerequisites, IntelliJ, Eclipse, VS Code, common errors |
+| [Validation report](docs/validation-report.md) | What was checked, versions, risks and future improvements |
+| [Changelog](CHANGELOG.md) | What changed in each modernization phase |
 
 ## Stack
 
@@ -55,6 +83,26 @@ Reports are written to `target/cucumber-reports/` and Surefire results to `targe
 | 10 | Tag expressions and status | `10-tags-and-status/tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
 
 The login lessons use an in-memory demo service with the public OrangeHRM demo pair (`Admin` / `admin123`), so they run offline. For a full Page Object UI framework, see [ui_automation_cucumber](https://github.com/logeshlodi/ui_automation_cucumber).
+
+## Project structure
+
+```text
+src/test/
+  java/io/github/logeshlodi/cucumber/
+    RunCucumberTest.java      JUnit Platform suite that runs every feature
+    steps/                    Step definitions, one class per lesson
+    hooks/                    Before/After hooks, including the hook-order lesson
+    support/                  Small domain classes, records and the Jackson transformers
+    ui/                       BrowserType, DriverFactory, BrowserSession, UiHooks, practice server
+    ui/pages/                 Page Objects for the practice site
+  resources/
+    cucumber.properties       Glue and report plugins
+    features/NN-topic/        Feature files, numbered in learning order
+    practice-site/            The local web page used by the UI lesson
+docs/                         Roadmap, interview prep, enterprise notes, setup, validation report
+scripts/                      Re-run failed scenarios (bash and PowerShell)
+docker-compose.yml            Selenium Grid (Chrome or Firefox)
+```
 
 The feature files live under `src/test/resources/features/`, with matching Java glue under `src/test/java/io/github/logeshlodi/cucumber/`.
 
@@ -176,7 +224,12 @@ The AI examples are deliberately deterministic: they teach how to express safety
 
 ## Contributing a new lesson
 
-1. Add a focused `.feature` file in the next numbered topic directory.
-2. Add glue that demonstrates one concept clearly and keeps default scenarios deterministic.
-3. Tag external, slow, work-in-progress, or live-AI scenarios (`@ui`, `@external`, `@wip`, `@live-ai`).
-4. Run `.\mvnw.cmd verify` before committing.
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: one concept per feature file in the next numbered folder, thin glue, a real assertion in every `Then`, the right tags (`@ui`, `@local`, `@external`, `@wip`, `@live-ai`), and `.\mvnw.cmd verify` passing. Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+## Future enhancements
+
+An offline API testing lesson, a Spring dependency-injection variant, and Allure reports are next on the list; see the [validation report](docs/validation-report.md#future-improvements).
+
+## License
+
+[MIT](LICENSE). You may use, copy and adapt these examples, keeping the copyright notice.

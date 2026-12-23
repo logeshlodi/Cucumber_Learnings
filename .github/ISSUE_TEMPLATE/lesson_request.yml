@@ -1,0 +1,23 @@
+name: Lesson request
+description: Suggest a Cucumber concept or interview topic to add.
+labels: [enhancement]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: For example, "Cucumber with Spring dependency injection".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps learners
+      description: What it teaches, or which interview question it answers.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Official documentation
+      description: Links to the docs the lesson should follow.
