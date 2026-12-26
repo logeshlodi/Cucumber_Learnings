@@ -77,8 +77,8 @@ Reports are written to `target/cucumber-reports/` and Surefire results to `targe
 | 05 | Doc String content types | `05-documentation/docstring-content-types.feature` | Plain-text Doc Strings, choosing a converter by content type, a Background inside a Rule, and XXE-safe XML parsing |
 | 06 | Scenario state | `06-state/dependency-injection.feature` | Constructor injection and scenario-scoped state with PicoContainer |
 | 07 | AI quality | `07-ai/responsible-ai.feature` | Deterministic BDD contracts for redaction and human review, no API key needed |
-| 08 | Page Object UI lesson | `08-ui/page-object-login.feature` | Page Objects with a fluent API, `data-test` locators, explicit waits, a browser per scenario through PicoContainer, screenshots on failure |
-| 08 | External UI sample | `08-ui/selenium-web-form.feature` | Selenium's hosted sample form, tagged `@external` and kept out of pull-request CI |
+| 08 | Page Object UI lesson | `08-ui/page-object-login.feature` | Page Objects with a fluent API, `data-test` locators, explicit waits, a browser per scenario through PicoContainer, screenshots on failure. Runs on the live [SauceDemo](https://www.saucedemo.com/) practice shop; a bundled mirror lets CI run it offline |
+| 08 | External UI sample | `08-ui/selenium-web-form.feature` | Selenium's hosted sample form, tagged `@external`; the live UI workflow runs it |
 | 09 | Gherkin in other languages | `09-i18n/gherkin-en-francais.feature` | `# language: fr`, translated keywords and `io.cucumber.java.fr` annotations |
 | 10 | Tag expressions and status | `10-tags-and-status/tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
 
@@ -94,11 +94,11 @@ src/test/
     hooks/                    Before/After hooks, including the hook-order lesson
     support/                  Small domain classes, records and the Jackson transformers
     ui/                       BrowserType, DriverFactory, BrowserSession, UiHooks, practice server
-    ui/pages/                 Page Objects for the practice site
+    ui/pages/                 Page Objects for the practice shop (SauceDemo or its mirror)
   resources/
     cucumber.properties       Glue and report plugins
     features/NN-topic/        Feature files, numbered in learning order
-    practice-site/            The local web page used by the UI lesson
+    practice-site/            Local mirror of SauceDemo, for offline UI runs
 docs/                         Roadmap, interview prep, enterprise notes, setup, validation report
 scripts/                      Re-run failed scenarios (bash and PowerShell)
 docker-compose.yml            Selenium Grid (Chrome or Firefox)
@@ -118,11 +118,11 @@ The feature files live under `src/test/resources/features/`, with matching Java 
 # Run deterministic scenarios concurrently
 .\mvnw.cmd verify -Pparallel
 
-# Run the UI lessons that use the local practice site (needs Chrome, not the internet)
-.\mvnw.cmd verify -Pui-local
-
-# Run every UI lesson, including the external sample page
+# Run every UI lesson on its live site (needs Chrome and the internet)
 .\mvnw.cmd verify -Pui
+
+# Run the Page Object lesson on the bundled mirror instead (needs Chrome, not the internet)
+.\mvnw.cmd verify -Pui-local
 
 # Run every lesson, including all UI scenarios
 .\mvnw.cmd verify -Pall
@@ -134,16 +134,19 @@ The feature files live under `src/test/resources/features/`, with matching Java 
 .\mvnw.cmd test -Pall "-Dcucumber.execution.dry-run=true"
 ```
 
-`@ui` scenarios need a browser, so the default `verify` leaves them out and stays fast on any machine. CI runs the `@ui @local` ones separately. Selenium Manager manages the browser driver automatically; the test process ignores stale driver binaries on `PATH` so it can resolve a browser-matched driver.
+`@ui` scenarios need a browser, so the default `verify` leaves them out and stays fast on any machine. Pull-request CI runs the `@ui @local` lesson on the bundled mirror, and the **Live UI lessons** workflow (`ui-smoke.yml`, manual or on pull requests that touch the UI lessons) runs every `@ui` scenario on its live site in Chrome and Firefox. The UI profiles select scenarios with JUnit Platform tags (Surefire `groups`) as well as `cucumber.filter.tags`, so a UI run counts only UI scenarios instead of reporting every other lesson as skipped. Selenium Manager manages the browser driver automatically; the test process ignores stale driver binaries on `PATH` so it can resolve a browser-matched driver.
 
 ## Enterprise practice
 
-### UI lessons without a public website
+### UI lessons on a live site, or offline
 
-`@ui @local` scenarios open a practice page from `src/test/resources/practice-site/`, served on a free localhost port by the file server built into the JDK. They need a browser but no internet, so CI runs them on every pull request.
+The Page Object lesson opens the public SauceDemo practice shop (https://www.saucedemo.com/, with the demo users its sign-in page prints) by default. `@local` means a small hand-written mirror of the same pages is bundled in `src/test/resources/practice-site/`; with `cucumber.ui.site=local` (the `ui-local` profile sets it) it is served on a free localhost port by the file server built into the JDK, so it needs a browser but no internet, and CI runs it on every pull request. The same Page Objects drive both, because the mirror keeps the live site's `data-test` attributes.
 
 ```powershell
-# Local Chrome, headless (Selenium Manager downloads the matching driver)
+# Live site, local Chrome, headless (Selenium Manager downloads the matching driver)
+.\mvnw.cmd test -Pui
+
+# The bundled mirror, offline
 .\mvnw.cmd test -Pui-local
 
 # Watch the browser, or switch browser
@@ -156,6 +159,7 @@ The feature files live under `src/test/resources/features/`, with matching Java 
 | Browser | `cucumber.ui.browser` | `UI_BROWSER` | `chrome` (also `firefox`, `edge`) |
 | Headless | `cucumber.ui.headless` | `UI_HEADLESS` | `true` |
 | Selenium Grid | `cucumber.ui.remote.url` | `SELENIUM_REMOTE_URL` | blank, so the browser starts locally |
+| Practice shop | `cucumber.ui.site` | `UI_SITE` | `live` (SauceDemo); `local` for the bundled mirror |
 
 How the UI code is built, under `src/test/java/io/github/logeshlodi/cucumber/ui/`:
 
@@ -176,7 +180,7 @@ docker compose up -d chrome                     # or: docker compose up -d firef
 docker compose down
 ```
 
-The Grid containers use host networking so the browser can reach the practice site on `localhost`. That works on Linux and in GitHub Actions; on Docker Desktop, turn on host networking in its settings first. Watch the browser at http://localhost:7900.
+The Grid containers use host networking so the browser can reach the bundled mirror on `localhost`. That works on Linux and in GitHub Actions; on Docker Desktop, turn on host networking in its settings first. Watch the browser at http://localhost:7900.
 
 ### Run the whole suite in a container
 

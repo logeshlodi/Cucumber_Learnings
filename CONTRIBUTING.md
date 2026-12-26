@@ -8,7 +8,7 @@ This is a learning repository, so every change should make a concept easier to l
 2. Put its glue under `src/test/java/io/github/logeshlodi/cucumber/` (`steps/`, `hooks/`, `support/` or `ui/`). Keep step definitions thin and put rules in small support classes.
 3. Every `Then` step must assert something. A scenario that can never fail teaches nothing.
 4. Keep the default run deterministic and offline. Tag anything else:
-   - `@ui` needs a browser, `@local` uses the bundled practice site, `@external` needs the internet,
+   - `@ui` needs a browser (and runs on its live site by default), `@local` also has a bundled offline mirror, `@external` needs the internet,
    - `@wip` is unfinished, `@live-ai` calls a real model.
 5. Explain the "why" in a short Javadoc comment, and add the lesson to the table in `README.md` and to `docs/learning-roadmap.md`.
 6. If the lesson introduces an interview topic, add or update a question in `docs/interview-prep/`.
@@ -21,7 +21,7 @@ This is a learning repository, so every change should make a concept easier to l
 .\mvnw.cmd test -Pall "-Dcucumber.execution.dry-run=true"
 ```
 
-For UI changes, also run `.\mvnw.cmd test -Pui-local` (or the Grid commands in the README).
+For UI changes, also run `.\mvnw.cmd test -Pui` (live sites) and `.\mvnw.cmd test -Pui-local` (the bundled mirror), or the Grid commands in the README.
 
 ## Style
 

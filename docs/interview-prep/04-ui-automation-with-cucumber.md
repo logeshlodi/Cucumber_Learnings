@@ -16,7 +16,7 @@ Selenium Manager, built into Selenium since 4.6, detects the browser and downloa
 ## Intermediate
 
 **How do you choose locators?**
-Prefer dedicated test attributes (`data-test`), then IDs and names, then CSS. Avoid XPath tied to layout. The practice site uses `data-test` throughout.
+Prefer dedicated test attributes (`data-test`), then IDs and names, then CSS. Avoid XPath tied to layout. The practice shop (SauceDemo, and the bundled mirror of it) uses `data-test` throughout; only its menu button needs an `id`.
 
 **How do you run UI scenarios in parallel safely?**
 One browser per scenario through dependency injection (`BrowserSession`), no static driver, and independent test data. Then `cucumber.execution.parallel.enabled=true` with a fixed thread count.
@@ -25,15 +25,15 @@ One browser per scenario through dependency injection (`BrowserSession`), no sta
 An `@After("@ui")` hook checks `scenario.isFailed()` and calls `scenario.attach(png, "image/png", name)`. The HTML report then shows the screenshot. See `UiHooks`.
 
 **What is a fluent Page Object API?**
-Methods return a page object (the same one, or the next page), so code reads `loginPage.open(url).signInAs(user, pass).welcomeName()`.
+Methods return a page object (the same one, or the next page), so code reads `loginPage.open(url).signInAs(user, pass).title()`.
 
 ## Advanced
 
 **How do you support several browsers and a Grid without `if` chains?**
 A Strategy (here the `BrowserType` enum) per browser, and a Factory (`DriverFactory`) that reads configuration and returns a local or `RemoteWebDriver`. The same tests then run on local Chrome, Firefox on a Grid, or a cloud provider.
 
-**Why use a local practice site instead of public demo sites?**
-Public demos go down, change markup, rate-limit and add network flakiness. A page in the repository gives deterministic runs in CI and offline, and still teaches real browser skills. Keep a separate `@external` smoke test for real-world exposure.
+**Why keep a local mirror of a public practice site?**
+Public demos go down, change markup, rate-limit and add network flakiness. This project runs the Page Object lesson on the live SauceDemo shop by default, and keeps a small mirror of the same pages in the repository so blocking pull-request CI is deterministic and offline. A separate live workflow runs every UI scenario on the real sites, so drift between the mirror and the live markup shows up quickly.
 
 **How do you make a Dockerised browser reach an app on the host?**
 Host networking (`network_mode: host` on Linux), or `host.docker.internal` on Docker Desktop, or run the app in the same Docker network. This project uses host networking.

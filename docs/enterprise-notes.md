@@ -31,12 +31,12 @@ Why each significant part of this repository is built the way it is, and when yo
 - **Disadvantages:** conversion rules are implicit; the one-column-enum gotcha shown in `TableApiSteps`.
 - **Security:** Jackson only maps into the declared target type here (`convertValue` to a known class), which avoids polymorphic deserialisation risks. Never enable default typing for test input.
 
-## Local practice site instead of public demo sites
+## A live practice site, with a local mirror for blocking CI
 
-- **Why:** deterministic, offline, fast and safe to run on every pull request.
+- **Why:** learners should see a real site (the Page Object lesson defaults to SauceDemo), while pull-request CI stays deterministic, offline and fast on a bundled mirror of the same pages.
 - **When not to use it:** when the goal is to test your own product, point the same Page Objects at your test environment instead.
-- **Advantages:** no outages, redesigns or rate limits; full control of timing (the 300 ms response delay teaches explicit waits).
-- **Disadvantages:** a small page cannot show every real-world problem; the `@external` lesson keeps one real site in the curriculum.
+- **Advantages:** the mirror has no outages, redesigns or rate limits and full control of timing (its 300 ms delays teach explicit waits); the live workflow catches markup changes on the real site.
+- **Disadvantages:** the mirror must be kept in step with the live site by hand; the live workflow can fail when a public site is down, so it does not block pushes to `main`.
 - **Security:** the server binds to the loopback address only, and serves a read-only folder.
 
 ## Page Object Model, Strategy and Factory for browsers

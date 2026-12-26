@@ -1,16 +1,39 @@
-name: Optional UI smoke test
+# Live UI lessons: every @ui scenario on its live practice site (SauceDemo and Selenium's own test page).
+#
+# The blocking CI in ci.yml runs the @ui @local lesson on the bundled mirror, so it never depends on a
+# public site. This workflow is the live check: start it by hand from the Actions tab, and it also runs on
+# pull requests that touch the UI lessons. It is not run on pushes to main, so a public site being down
+# never blocks main. It fails if any scenario fails or is reported as skipped.
+name: Live UI lessons
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/test/java/io/github/logeshlodi/cucumber/ui/**'
+      - 'src/test/resources/features/08-ui/**'
+      - 'src/test/resources/practice-site/**'
+      - 'pom.xml'
+      - '.github/workflows/ui-smoke.yml'
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  ui-smoke:
-    name: Selenium sample form (Java 25)
+  ui-live:
+    name: Live UI lessons (Java 25, ${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The Ubuntu runner image ships both browsers; Selenium Manager supplies the drivers.
+        browser: [chrome, firefox]
 
     steps:
       - name: Check out source
@@ -26,14 +49,39 @@ jobs:
       - name: Make Maven Wrapper executable
         run: chmod +x mvnw
 
-      - name: Run the tagged headless UI lesson
-        run: ./mvnw --batch-mode --no-transfer-progress -Pui verify -Dcucumber.ui.headless=true
+      - name: Run every UI lesson on its live site
+        run: |
+          ./mvnw --batch-mode --no-transfer-progress -Pui verify \
+            -Dcucumber.ui.headless=true -Dcucumber.ui.browser=${{ matrix.browser }}
+
+      - name: Summarise the results and fail on skipped scenarios
+        if: always()
+        run: |
+          shopt -s nullglob
+          reports=(target/surefire-reports/TEST-*.xml)
+          if [ ${#reports[@]} -eq 0 ]; then echo "::error::No Surefire report was written"; exit 1; fi
+          total=0; failed=0; skipped=0
+          for r in "${reports[@]}"; do
+            line=$(grep -o '<testsuite [^>]*>' "$r" | head -1)
+            get() { sed -n "s/.* $1=\"\([0-9]*\)\".*/\1/p" <<<"$line"; }
+            total=$((total + $(get tests))); failed=$((failed + $(get failures) + $(get errors))); skipped=$((skipped + $(get skipped)))
+          done
+          passed=$((total - failed - skipped))
+          {
+            echo "## Live UI lessons (${{ matrix.browser }})"
+            echo
+            echo "| Scenarios | Passed | Failed | Skipped |"
+            echo "|---|---|---|---|"
+            echo "| $total | $passed | $failed | $skipped |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Scenarios: $total, passed: $passed, failed: $failed, skipped: $skipped"
+          if [ "$skipped" -ne 0 ]; then echo "::error::$skipped scenario(s) were skipped"; exit 1; fi
 
       - name: Upload UI reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: cucumber-ui-reports-java-25
+          name: cucumber-ui-live-reports-${{ matrix.browser }}
           path: |
             target/cucumber-reports/
             target/surefire-reports/

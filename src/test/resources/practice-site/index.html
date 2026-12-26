@@ -2,89 +2,110 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Cucumber Learnings practice site</title>
+  <title>Cucumber Learnings practice shop (local mirror)</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 40rem; }
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 44rem; }
     [hidden] { display: none !important; }
-    label { display: block; margin-top: 0.75rem; }
+    .form_group { margin-top: 0.75rem; }
     .error { color: #b00020; }
-    table { border-collapse: collapse; margin-top: 1rem; }
-    th, td { border: 1px solid #999; padding: 0.25rem 0.75rem; text-align: left; }
+    .inventory_item { display: flex; justify-content: space-between; border-bottom: 1px solid #ccc; padding: 0.4rem 0; }
+    .menu { position: fixed; top: 0; left: 0; bottom: 0; width: 14rem; padding: 3rem 1rem; background: #eee; }
   </style>
 </head>
 <body>
   <!--
-    A small, local practice page for the @ui lessons. It is served from the
-    test classpath by the JDK's built-in file server, so the UI lessons need
-    no public demo site and behave the same on every run.
+    A small local mirror of the public SauceDemo practice shop
+    (https://www.saucedemo.com/), written by hand for the @ui @local lesson.
+    It keeps the live site's data-test attributes, demo users, messages and
+    product list, so the same Page Objects pass here and on the live site.
+    The test JVM serves it on localhost, so pull-request CI needs no internet.
+
+    Changed Dec 2026: it used to be a made-up sign-in and course table that no
+    live site had. It now mirrors SauceDemo, which the lesson targets by default.
   -->
-  <main>
-    <section id="login" aria-labelledby="login-heading">
-      <h1 id="login-heading">Sign in</h1>
+  <main id="root">
+    <section id="login" class="login_container" data-test="login-container" aria-label="Login">
+      <h1 class="login_logo">Swag Labs</h1>
       <form id="login-form" novalidate>
-        <label for="username">Username</label>
-        <input id="username" name="username" autocomplete="username" data-test="username">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" data-test="password">
-        <p><button type="submit" data-test="login-button">Sign in</button></p>
-        <p id="login-error" class="error" role="alert" data-test="login-error" hidden></p>
+        <div class="form_group">
+          <input id="user-name" name="user-name" placeholder="Username" aria-label="Username" data-test="username" autocomplete="off">
+        </div>
+        <div class="form_group">
+          <input id="password" name="password" type="password" placeholder="Password" aria-label="Password" data-test="password" autocomplete="off">
+        </div>
+        <div class="error-message-container"><h3 id="login-error" class="error" role="alert" data-test="error" hidden></h3></div>
+        <input type="submit" id="login-button" class="submit-button" data-test="login-button" value="Login">
       </form>
+      <div data-test="login-credentials">
+        <h4>Accepted usernames are:</h4>standard_user<br>locked_out_user<br>
+        <h4>Password for all users:</h4>secret_sauce
+      </div>
     </section>
 
-    <section id="dashboard" aria-labelledby="dashboard-heading" hidden>
-      <h1 id="dashboard-heading" data-test="dashboard-heading">Dashboard</h1>
-      <p>Welcome, <span data-test="welcome-name"></span>.</p>
-      <table data-test="course-table">
-        <thead><tr><th>Course</th><th>Level</th></tr></thead>
-        <tbody>
-          <tr><td>Gherkin basics</td><td>Beginner</td></tr>
-          <tr><td>Hooks and order</td><td>Intermediate</td></tr>
-          <tr><td>Parallel runs</td><td>Advanced</td></tr>
-        </tbody>
-      </table>
-      <p><button type="button" data-test="logout-button">Sign out</button></p>
+    <section id="inventory" hidden>
+      <button type="button" id="react-burger-menu-btn">Open Menu</button>
+      <nav id="menu" class="menu" aria-label="Menu" hidden>
+        <a href="#" id="logout_sidebar_link" data-test="logout-sidebar-link">Logout</a>
+      </nav>
+      <h2><span class="title" data-test="title">Products</span></h2>
+      <div data-test="inventory-list">
+        <div class="inventory_item" data-test="inventory-item"><div data-test="inventory-item-name">Sauce Labs Backpack</div><div data-test="inventory-item-price">$29.99</div></div>
+        <div class="inventory_item" data-test="inventory-item"><div data-test="inventory-item-name">Sauce Labs Bike Light</div><div data-test="inventory-item-price">$9.99</div></div>
+        <div class="inventory_item" data-test="inventory-item"><div data-test="inventory-item-name">Sauce Labs Bolt T-Shirt</div><div data-test="inventory-item-price">$15.99</div></div>
+        <div class="inventory_item" data-test="inventory-item"><div data-test="inventory-item-name">Sauce Labs Fleece Jacket</div><div data-test="inventory-item-price">$49.99</div></div>
+        <div class="inventory_item" data-test="inventory-item"><div data-test="inventory-item-name">Sauce Labs Onesie</div><div data-test="inventory-item-price">$7.99</div></div>
+        <div class="inventory_item" data-test="inventory-item"><div data-test="inventory-item-name">Test.allTheThings() T-Shirt (Red)</div><div data-test="inventory-item-price">$15.99</div></div>
+      </div>
     </section>
   </main>
 
   <script>
-    // Public demo pair, the same one the offline login lesson uses. Not a secret.
-    const DEMO_USER = 'Admin';
-    const DEMO_PASSWORD = 'admin123';
+    // SauceDemo's public demo users and password, printed on its own sign-in page. Not secrets.
+    const PASSWORD = 'secret_sauce';
+    const LOCKED_OUT = 'locked_out_user';
+    const USERS = ['standard_user', LOCKED_OUT];
 
     const form = document.getElementById('login-form');
     const error = document.getElementById('login-error');
     const login = document.getElementById('login');
-    const dashboard = document.getElementById('dashboard');
+    const inventory = document.getElementById('inventory');
+    const menu = document.getElementById('menu');
 
     function showError(message) {
-      error.textContent = message;
+      error.textContent = 'Epic sadface: ' + message;
       error.hidden = false;
     }
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      const username = form.username.value.trim();
+      const username = form['user-name'].value.trim();
       const password = form.password.value;
-      if (!username || !password) {
-        showError('Username and password are required');
-        return;
-      }
+      if (!username) { showError('Username is required'); return; }
+      if (!password) { showError('Password is required'); return; }
       // A short delay, like a real server round trip, so the lesson needs a proper wait.
       setTimeout(() => {
-        if (username === DEMO_USER && password === DEMO_PASSWORD) {
-          error.hidden = true;
-          document.querySelector('[data-test="welcome-name"]').textContent = username;
-          login.hidden = true;
-          dashboard.hidden = false;
+        if (!USERS.includes(username) || password !== PASSWORD) {
+          showError('Username and password do not match any user in this service');
+        } else if (username === LOCKED_OUT) {
+          showError('Sorry, this user has been locked out.');
         } else {
-          showError('Invalid credentials');
+          error.hidden = true;
+          login.hidden = true;
+          inventory.hidden = false;
         }
       }, 300);
     });
 
-    document.querySelector('[data-test="logout-button"]').addEventListener('click', () => {
+    // The live menu slides in; here it appears after a short delay, so the Logout link needs a wait too.
+    document.getElementById('react-burger-menu-btn').addEventListener('click', () => {
+      setTimeout(() => { menu.hidden = false; }, 300);
+    });
+
+    document.getElementById('logout_sidebar_link').addEventListener('click', (event) => {
+      event.preventDefault();
       form.reset();
-      dashboard.hidden = true;
+      menu.hidden = true;
+      inventory.hidden = true;
       login.hidden = false;
     });
   </script>
