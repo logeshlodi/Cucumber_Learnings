@@ -47,6 +47,8 @@
         <cucumber.ui.browser>chrome</cucumber.ui.browser>
         <!-- A Selenium Grid URL such as http://localhost:4444; leave blank to start the browser locally. -->
         <cucumber.ui.remote.url></cucumber.ui.remote.url>
+        <!-- Where the Page Object lesson opens its shop: live (https://www.saucedemo.com/) or local (the bundled mirror). -->
+        <cucumber.ui.site>live</cucumber.ui.site>
     </properties>
 
     <dependencyManagement>
@@ -188,6 +190,7 @@
                         <cucumber.ui.headless>${cucumber.ui.headless}</cucumber.ui.headless>
                         <cucumber.ui.browser>${cucumber.ui.browser}</cucumber.ui.browser>
                         <cucumber.ui.remote.url>${cucumber.ui.remote.url}</cucumber.ui.remote.url>
+                        <cucumber.ui.site>${cucumber.ui.site}</cucumber.ui.site>
                     </systemPropertyVariables>
                     <environmentVariables>
                         <!-- Let Selenium Manager resolve a matching driver instead of using a stale PATH entry. -->
@@ -204,18 +207,48 @@
     </build>
 
     <profiles>
+        <!--
+            The UI profiles also select scenarios with JUnit Platform tags (Surefire groups; Cucumber's
+            @ui becomes the JUnit tag "ui"). cucumber.filter.tags alone reports every scenario it leaves
+            out as "skipped", so a UI run showed 52 skipped lessons that were never meant to run there.
+            A groups filter removes them before the run, so the totals count only UI scenarios.
+        -->
         <profile>
+            <!-- Every UI lesson on its live site (SauceDemo and selenium.dev). Needs a browser and the internet. -->
             <id>ui</id>
             <properties>
                 <cucumber.filter.tags>@ui and not @wip</cucumber.filter.tags>
             </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <groups>ui &amp; !wip</groups>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
         </profile>
         <profile>
-            <!-- UI lessons that need a browser but no internet: the local practice site. -->
+            <!-- UI lessons that need a browser but no internet: the bundled mirror of the practice shop. -->
             <id>ui-local</id>
             <properties>
                 <cucumber.filter.tags>@ui and @local and not @wip</cucumber.filter.tags>
+                <cucumber.ui.site>local</cucumber.ui.site>
             </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <groups>ui &amp; local &amp; !wip</groups>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
         </profile>
         <profile>
             <id>all</id>

@@ -14,6 +14,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Thin glue: each step is one call to a Page Object plus, for Then steps, one
  * assertion. Keeping assertions in steps (not in pages) lets the same page
  * serve positive and negative scenarios.
+ *
+ * <p>Changed Dec 2026: the site is SauceDemo by default (see
+ * {@link PracticeSite#baseUrl()}), so the dashboard steps check its title and
+ * product table instead of the old local welcome text and course table.
  */
 public class PracticeSiteSteps {
 
@@ -39,14 +43,14 @@ public class PracticeSiteSteps {
         loginPage.enterCredentials(username, password).submit();
     }
 
-    @Then("the dashboard welcomes {string}")
-    public void theDashboardWelcomes(String name) {
-        assertEquals(name, dashboard.welcomeName());
+    @Then("the dashboard title is {string}")
+    public void theDashboardTitleIs(String title) {
+        assertEquals(title, dashboard.title());
     }
 
-    @Then("the dashboard lists these courses:")
-    public void theDashboardListsTheseCourses(DataTable expected) {
-        expected.diff(DataTable.create(dashboard.courses()));
+    @Then("the dashboard lists these products:")
+    public void theDashboardListsTheseProducts(DataTable expected) {
+        expected.diff(DataTable.create(dashboard.products()));
     }
 
     @Then("the practice site shows the error {string}")

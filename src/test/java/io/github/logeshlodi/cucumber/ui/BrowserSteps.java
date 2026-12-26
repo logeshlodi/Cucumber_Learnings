@@ -10,9 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The original external UI lesson, against Selenium's own hosted sample form.
- * It is tagged {@code @external} and stays out of pull-request CI because it
- * depends on a public page. The browser comes from the shared
- * {@link BrowserSession}, like the local Page Object lesson.
+ * It is tagged {@code @external}: the default verify and the offline
+ * pull-request jobs leave it out, and the "Live UI lessons" workflow
+ * ({@code -Pui}) runs it on the live page. The browser comes from the shared
+ * {@link BrowserSession}, like the Page Object lesson.
  */
 public class BrowserSteps {
 
