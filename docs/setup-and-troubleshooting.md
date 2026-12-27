@@ -15,8 +15,8 @@ Operating systems: Windows, macOS and Linux. CI proves Windows and Linux on ever
 ## Step-by-step setup
 
 ```powershell
-git clone https://github.com/logeshlodi/Cucumber_Learnings.git
-cd Cucumber_Learnings
+git clone https://github.com/logeshlodi/learn-cucumber-bdd.git
+cd learn-cucumber-bdd
 java -version                 # must print 25 or newer
 .\mvnw.cmd verify             # macOS and Linux: ./mvnw verify
 ```

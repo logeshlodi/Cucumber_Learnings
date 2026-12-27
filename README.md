@@ -1,6 +1,6 @@
 # Cucumber Learnings
 
-[![Verify learning scenarios](https://github.com/logeshlodi/Cucumber_Learnings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/Cucumber_Learnings/actions/workflows/ci.yml)
+[![Verify learning scenarios](https://github.com/logeshlodi/learn-cucumber-bdd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/learn-cucumber-bdd/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Cucumber 8.1.0](https://img.shields.io/badge/Cucumber--JVM-8.1.0-brightgreen)
 ![Selenium 4.55.0](https://img.shields.io/badge/Selenium-4.55.0-43B02A)
@@ -47,8 +47,8 @@ By the end of the path you can:
 Prerequisites: Java 25 or newer. The build stops with a clear message on an older JDK. The Maven Wrapper is included, so Maven does not need to be installed separately.
 
 ```powershell
-git clone https://github.com/logeshlodi/Cucumber_Learnings.git
-cd Cucumber_Learnings
+git clone https://github.com/logeshlodi/learn-cucumber-bdd.git
+cd learn-cucumber-bdd
 .\mvnw.cmd verify
 ```
 
@@ -82,7 +82,7 @@ Reports are written to `target/cucumber-reports/` and Surefire results to `targe
 | 09 | Gherkin in other languages | `09-i18n/01-gherkin-en-francais.feature` | `# language: fr`, translated keywords and `io.cucumber.java.fr` annotations |
 | 10 | Tag expressions and status | `10-tags-and-status/01-tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
 
-The login lessons use an in-memory demo service with the public OrangeHRM demo pair (`Admin` / `admin123`), so they run offline. For a full Page Object UI framework, see [ui_automation_cucumber](https://github.com/logeshlodi/ui_automation_cucumber).
+The login lessons use an in-memory demo service with the public OrangeHRM demo pair (`Admin` / `admin123`), so they run offline. For a full Page Object UI framework, see [project-cucumber-ui-framework](https://github.com/logeshlodi/project-cucumber-ui-framework).
 
 ## Project structure
 
@@ -169,7 +169,7 @@ How the UI code is built, under `src/test/java/io/github/logeshlodi/cucumber/ui/
 - `pages/LoginPage` and `pages/DashboardPage`: Page Objects whose methods return the next page, so steps read like the user journey.
 - `UiHooks`: attaches a screenshot and the page URL to the Cucumber report when a scenario fails, then quits the browser.
 
-For a full UI framework (configuration files, logging, many more page types), see [ui_automation_cucumber](https://github.com/logeshlodi/ui_automation_cucumber).
+For a full UI framework (configuration files, logging, many more page types), see [project-cucumber-ui-framework](https://github.com/logeshlodi/project-cucumber-ui-framework).
 
 ### Selenium Grid in Docker
 
