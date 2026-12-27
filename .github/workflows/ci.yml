@@ -80,7 +80,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Both runner images ship Chrome; the practice site is served by the test JVM, so no internet page is needed.
+        # Both runner images ship Chrome; the bundled SauceDemo mirror is served by the test JVM, so no internet page is needed.
+        # The live sites are checked by ui-smoke.yml ("Live UI lessons").
         os: [ubuntu-latest, windows-latest]
 
     steps:
@@ -94,13 +95,13 @@ jobs:
           java-version-file: .java-version
           cache: maven
 
-      - name: Run the Page Object lesson on the local practice site (Linux)
+      - name: Run the Page Object lesson on the bundled mirror (Linux)
         if: runner.os != 'Windows'
         run: |
           chmod +x mvnw
           ./mvnw -B -ntp -Pui-local test
 
-      - name: Run the Page Object lesson on the local practice site (Windows)
+      - name: Run the Page Object lesson on the bundled mirror (Windows)
         if: runner.os == 'Windows'
         shell: cmd
         run: mvnw.cmd -B -ntp -Pui-local test

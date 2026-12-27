@@ -36,7 +36,7 @@ Every exercise should end with `.\mvnw.cmd verify` passing. If you break a scena
 
 | Step | Lesson | Read | Exercise |
 | --- | --- | --- | --- |
-| 15 | Page Object UI lesson | `08-ui/page-object-login.feature`, `ui/pages/*`, `ui/BrowserSession.java` | Add a "course count" check to `DashboardPage` without changing any locator outside that class |
+| 15 | Page Object UI lesson | `08-ui/page-object-login.feature`, `ui/pages/*`, `ui/BrowserSession.java` | Add a "product count" check to `DashboardPage` without changing any locator outside that class |
 | 16 | Browsers and Grid | `ui/BrowserType.java`, `ui/DriverFactory.java`, `docker-compose.yml` | Run the UI lesson on Firefox on the Grid, then in parallel |
 | 17 | Failure evidence | `ui/UiHooks.java` | Make a UI scenario fail and find its screenshot in the HTML report |
 | 18 | Parallel runs | `pom.xml` `parallel` profile | Explain why the suite is safe in parallel (scenario-scoped objects, no static mutable state except the read-only practice site) |

@@ -48,7 +48,7 @@ The repository no longer commits `.project`, `.classpath` or `.settings/`; Eclip
 
 ## Running in CI
 
-`.github/workflows/ci.yml` runs on every push and pull request to `main`: verify on Linux and Windows, the parallel profile, the local UI lesson on Chrome (Linux and Windows) and on a Selenium Grid with Chrome and Firefox. `ui-smoke.yml` is a manual workflow for the external selenium.dev lesson.
+`.github/workflows/ci.yml` runs on every push and pull request to `main`: verify on Linux and Windows, the parallel profile, the Page Object UI lesson on its bundled mirror with Chrome (Linux and Windows) and on a Selenium Grid with Chrome and Firefox. `ui-smoke.yml` ("Live UI lessons") runs every `@ui` scenario on its live site (SauceDemo and selenium.dev) in Chrome and Firefox; start it by hand, and it also runs on pull requests that touch the UI lessons. It fails if a scenario fails or is skipped.
 
 ## Troubleshooting
 
@@ -61,6 +61,7 @@ The repository no longer commits `.project`, `.classpath` or `.settings/`; Eclip
 | `The step ... is undefined` | Text in the feature does not match any expression | Copy the snippet Cucumber prints, or fix a typo; check optional text such as `device(s)` |
 | `... matches more than one step definition` | Two expressions match the same text | Make one of them more specific |
 | `SessionNotCreatedException` on a UI lesson | The browser is missing or Selenium Manager could not download a driver (proxy) | Install the browser, or run on the Docker Grid |
-| Grid browser cannot open the practice site | The container is not on the host network | Use `docker compose up -d chrome` from this repo (host networking), or turn on host networking in Docker Desktop |
+| Live UI lesson fails after sign-in on SauceDemo with a "change your password" bubble | Chrome's password-leak check (the demo password is on breach lists) | `BrowserType` turns the password manager off for Chrome and Edge; keep that option if you add a browser |
+| Grid browser cannot open the bundled mirror | The container is not on the host network | Use `docker compose up -d chrome` from this repo (host networking), or turn on host networking in Docker Desktop |
 | A scenario fails only in parallel | Shared or static state | Move the state into an injected class; never use static mutable fields |
 | `NoTestsDiscovered` when re-running | The tag filter excluded the rerun entries | Use `scripts/rerun-failed.*`, which sets `not @wip` |

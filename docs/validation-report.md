@@ -37,7 +37,7 @@ All commands ran on OpenJDK 25.0.x on Linux unless noted.
 Not validated, and why:
 
 - **Edge:** wired into `BrowserType` but not run; neither this sandbox nor the CI Grid job has Edge.
-- **The `@external` selenium.dev lesson:** this sandbox cannot reach selenium.dev; it runs from the manual "Optional UI smoke test" workflow.
+- **The live UI lessons (SauceDemo, selenium.dev):** this sandbox cannot reach public sites; the "Live UI lessons" workflow runs them in GitHub Actions (Dec 26, 2026: all 7 scenarios passed on Chrome and Firefox, none skipped).
 - **macOS:** not in the CI matrix; nothing in the code is OS-specific beyond the scripts, which have bash and PowerShell versions.
 - **Docker Desktop host networking:** verified on Linux only.
 
@@ -45,9 +45,10 @@ Not validated, and why:
 
 | Site | Used by | Status Dec 23, 2026 | Action |
 | --- | --- | --- | --- |
-| opensource-demo.orangehrmlive.com | Old login lessons (history only) | Up (checked by the parallel ui_automation_cucumber review) | Replaced by an in-memory demo service and the local practice site, so lessons never depend on it |
+| opensource-demo.orangehrmlive.com | Old login lessons (history only) | Up (checked by the parallel ui_automation_cucumber review) | Replaced by an in-memory demo service, so the offline login lessons never depend on it |
+| www.saucedemo.com | `08-ui/page-object-login.feature` (default, Dec 26, 2026) | Up from GitHub Actions | The Page Object lesson's live site; `src/test/resources/practice-site/` mirrors it for offline CI |
 | www.google.co.in | Old search lesson (history only) | Not a test site | Not brought back; search pages block automation and change often |
-| www.selenium.dev/selenium/web/web-form.html | `08-ui/selenium-web-form.feature` | Maintained by the Selenium project | Kept as the single `@external` lesson, out of pull-request CI |
+| www.selenium.dev/selenium/web/web-form.html | `08-ui/selenium-web-form.feature` | Maintained by the Selenium project | Kept as the `@external` lesson; the live UI workflow runs it |
 
 ## File-by-file review
 
@@ -92,7 +93,7 @@ Removed: nothing. Deprecated libraries in use: none. Not added on purpose: WebDr
 - **Complexity:** every method is short; the largest class is a page object of about 70 lines.
 - **Naming:** packages by role (`steps`, `hooks`, `support`, `ui`, `ui.pages`), lessons numbered by topic.
 - **Test quality:** every `Then` asserts; hook order, step hook counts and table contents are asserted instead of printed (the 2019 lessons only printed).
-- **Coverage observations:** the suite is the product here; every lesson's glue runs in CI, including the UI lesson. `@external` and `@wip` are the only scenarios not run on PRs.
+- **Coverage observations:** the suite is the product here; every lesson's glue runs in CI, including the UI lesson. The offline PR jobs leave out `@external` and `@wip`; the live UI workflow runs `@external` and the Page Object lesson on their live sites.
 
 ## Compatibility report
 
@@ -111,7 +112,7 @@ Removed: nothing. Deprecated libraries in use: none. Not added on purpose: WebDr
 | Level | Item | Mitigation |
 | --- | --- | --- |
 | Medium | Grid images use `:latest`, so a new Selenium image could change behaviour without a commit | Pin image tags when stability matters more than freshness |
-| Medium | The `@external` lesson depends on selenium.dev | Kept out of PR CI; manual workflow only |
+| Medium | The live UI lessons depend on SauceDemo and selenium.dev | Blocking CI uses the bundled mirror; the live workflow runs by hand and on UI pull requests, not on pushes to `main` |
 | Low | Edge path untested | Add an Edge Grid job if Edge becomes important |
 | Low | Git history holds the 2019 code from another account and the public OrangeHRM demo login | Nothing secret; none of the 2019 code is in the current files, which the MIT licence (added in phase 4) covers |
 

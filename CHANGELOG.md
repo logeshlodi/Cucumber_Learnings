@@ -2,6 +2,14 @@
 
 Notable changes to this learning repository. Dates are when the change reached `main`.
 
+## Unreleased
+
+### UI lessons on live sites
+- The Page Object lesson now runs on the live SauceDemo practice shop by default (`cucumber.ui.site=live`); the bundled practice page became a mirror of SauceDemo for offline CI (`-Pui-local`).
+- "Live UI lessons" workflow (`ui-smoke.yml`): every `@ui` scenario on its live site in Chrome and Firefox, by hand or on pull requests that touch UI files; fails on any skipped scenario.
+- The UI profiles also filter with Surefire `groups`, so a UI run no longer reports the 52 non-UI scenarios as skipped.
+- Chrome and Edge start with the password manager off, so the leak-check bubble cannot cover the live page.
+
 ## 3.0.0 (December 2026): modernization in four phases
 
 ### Phase 4: documentation and repository hygiene

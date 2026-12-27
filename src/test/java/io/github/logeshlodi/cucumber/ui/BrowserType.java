@@ -10,6 +10,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * The supported browsers, each knowing how to build its own options and
@@ -26,6 +27,7 @@ public enum BrowserType {
                 options.addArguments("--headless=new");
             }
             options.addArguments("--window-size=1440,1000", "--no-sandbox", "--disable-dev-shm-usage");
+            options.setExperimentalOption("prefs", NO_PASSWORD_PROMPTS);
             return options;
         }
 
@@ -60,6 +62,7 @@ public enum BrowserType {
                 options.addArguments("--headless=new");
             }
             options.addArguments("--window-size=1440,1000");
+            options.setExperimentalOption("prefs", NO_PASSWORD_PROMPTS);
             return options;
         }
 
@@ -68,6 +71,17 @@ public enum BrowserType {
             return new EdgeDriver((EdgeOptions) options);
         }
     };
+
+    /**
+     * Added Dec 2026 for the live SauceDemo lesson: its public demo password is
+     * on breach lists, so Chromium browsers may open a "change your password"
+     * bubble over the page after sign-in. Turning off the password manager keeps
+     * that bubble, and the save-password prompt, out of the way.
+     */
+    private static final Map<String, Object> NO_PASSWORD_PROMPTS = Map.of(
+            "credentials_enable_service", false,
+            "profile.password_manager_enabled", false,
+            "profile.password_manager_leak_detection", false);
 
     public abstract MutableCapabilities options(boolean headless);
 
