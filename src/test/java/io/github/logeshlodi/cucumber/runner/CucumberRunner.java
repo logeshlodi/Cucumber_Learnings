@@ -1,4 +1,4 @@
-package io.github.logeshlodi.cucumber;
+package io.github.logeshlodi.cucumber.runner;
 
 import org.junit.platform.suite.api.ConfigurationParametersResource;
 import org.junit.platform.suite.api.IncludeEngines;
@@ -9,5 +9,5 @@ import org.junit.platform.suite.api.Suite;
 @IncludeEngines("cucumber")
 @SelectPackages("features")
 @ConfigurationParametersResource("cucumber.properties")
-public class RunCucumberTest {
+public class CucumberRunner {
 }
