@@ -4,6 +4,9 @@ Notable changes to this learning repository. Dates are when the change reached `
 
 ## Unreleased
 
+### Naming convention
+- Names follow the convention shared by every learning repository: the lesson feature files are numbered in learning order inside their folders (`01-basics/01-gherkin-basics.feature`, `03-data/03-transpose-and-table-api.feature`, ...), `RunCucumberTest` is now `runner/CucumberRunner` (Surefire includes it by name), caught exceptions are named `exception`, and the Maven artifact is `io.github.logeshlodi:learn-cucumber-bdd`. Step text, tags and the scenarios CI runs are unchanged.
+
 ### UI lessons on live sites
 - The Page Object lesson now runs on the live SauceDemo practice shop by default (`cucumber.ui.site=live`); the bundled practice page became a mirror of SauceDemo for offline CI (`-Pui-local`).
 - "Live UI lessons" workflow (`ui-smoke.yml`): every `@ui` scenario on its live site in Chrome and Firefox, by hand or on pull requests that touch UI files; fails on any skipped scenario.

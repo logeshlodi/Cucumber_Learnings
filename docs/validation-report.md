@@ -46,9 +46,9 @@ Not validated, and why:
 | Site | Used by | Status Dec 23, 2026 | Action |
 | --- | --- | --- | --- |
 | opensource-demo.orangehrmlive.com | Old login lessons (history only) | Up (checked by the parallel ui_automation_cucumber review) | Replaced by an in-memory demo service, so the offline login lessons never depend on it |
-| www.saucedemo.com | `08-ui/page-object-login.feature` (default, Dec 26, 2026) | Up from GitHub Actions | The Page Object lesson's live site; `src/test/resources/practice-site/` mirrors it for offline CI |
+| www.saucedemo.com | `08-ui/01-page-object-login.feature` (default, Dec 26, 2026) | Up from GitHub Actions | The Page Object lesson's live site; `src/test/resources/practice-site/` mirrors it for offline CI |
 | www.google.co.in | Old search lesson (history only) | Not a test site | Not brought back; search pages block automation and change often |
-| www.selenium.dev/selenium/web/web-form.html | `08-ui/selenium-web-form.feature` | Maintained by the Selenium project | Kept as the `@external` lesson; the live UI workflow runs it |
+| www.selenium.dev/selenium/web/web-form.html | `08-ui/02-selenium-web-form.feature` | Maintained by the Selenium project | Kept as the `@external` lesson; the live UI workflow runs it |
 
 ## File-by-file review
 
@@ -66,7 +66,7 @@ Not validated, and why:
 | New feature files (8) and glue | Lessons | Concepts missing or deleted in Nov 2026 | See README lesson table | | No |
 | `docs/*`, community files | Documentation | Missing | Added | | No |
 
-Files reviewed and unchanged: `.java-version`, `.gitignore`, `.mvn/wrapper/maven-wrapper.properties`, `mvnw`, `RunCucumberTest.java`, `LearningHooks.java`, `BasicsSteps.java`, `DataSteps.java`, `DocumentationSteps.java`, `ResponsibleAiSteps.java`, `StateSteps.java`, the support records, `LearningWorld.java`, `SafeLearningAssistant.java`, and the feature files for lessons 01 basics, 03 outlines, 04 attachments, 05 rules, 06 state and 07 AI.
+Files reviewed and unchanged: `.java-version`, `.gitignore`, `.mvn/wrapper/maven-wrapper.properties`, `mvnw`, `runner/CucumberRunner.java`, `LearningHooks.java`, `BasicsSteps.java`, `DataSteps.java`, `DocumentationSteps.java`, `ResponsibleAiSteps.java`, `StateSteps.java`, the support records, `LearningWorld.java`, `SafeLearningAssistant.java`, and the feature files for lessons 01 basics, 03 outlines, 04 attachments, 05 rules, 06 state and 07 AI.
 
 ## Dependency report
 

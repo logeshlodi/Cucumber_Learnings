@@ -1,6 +1,6 @@
 # Cucumber Learnings
 
-[![Verify learning scenarios](https://github.com/logeshlodi/Cucumber_Learnings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/Cucumber_Learnings/actions/workflows/ci.yml)
+[![Verify learning scenarios](https://github.com/logeshlodi/learn-cucumber-bdd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/learn-cucumber-bdd/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Cucumber 8.1.0](https://img.shields.io/badge/Cucumber--JVM-8.1.0-brightgreen)
 ![Selenium 4.55.0](https://img.shields.io/badge/Selenium-4.55.0-43B02A)
@@ -47,8 +47,8 @@ By the end of the path you can:
 Prerequisites: Java 25 or newer. The build stops with a clear message on an older JDK. The Maven Wrapper is included, so Maven does not need to be installed separately.
 
 ```powershell
-git clone https://github.com/logeshlodi/Cucumber_Learnings.git
-cd Cucumber_Learnings
+git clone https://github.com/logeshlodi/learn-cucumber-bdd.git
+cd learn-cucumber-bdd
 .\mvnw.cmd verify
 ```
 
@@ -64,32 +64,32 @@ Reports are written to `target/cucumber-reports/` and Surefire results to `targe
 
 | # | Lesson | Feature file | What to learn |
 | --- | --- | --- | --- |
-| 01 | Gherkin fundamentals | `01-basics/gherkin-basics.feature` | Features, scenarios, tags and readable Given/When/Then |
-| 01 | Background and keywords | `01-basics/background-and-step-keywords.feature` | Shared Background steps, And, But and the `*` keyword |
-| 02 | Cucumber Expressions | `02-expressions/cucumber-expressions.feature` | `{int}`, `{double}`, `{word}`, `{string}`, optional text, alternatives and a custom `@ParameterType` |
-| 02 | Regex and custom types | `02-expressions/regular-expressions-and-custom-types.feature` | Anchored regex steps, a two-group `{money}` type, the anonymous `{}` parameter and `@DefaultParameterTransformer` |
-| 03 | Outlines and tables | `03-data/scenario-outlines-and-datatables.feature` | Examples and `@DataTableType` mapping rows to a Java record |
-| 03 | Data table shapes | `03-data/data-table-shapes-and-login.feature` | Tables as lists, lists of maps and key/value maps; tagged Examples blocks |
-| 03 | Transpose and the table API | `03-data/transpose-and-table-api.feature` | `@Transpose`, default entry and cell transformers, the `DataTable` API, `DataTable.diff` and `assertAll` soft checks |
-| 04 | Hooks and attachments | `04-hooks/tags-hooks-and-attachments.feature` | Named, conditional hooks and report attachments |
-| 04 | Hook kinds and order | `04-hooks/hook-kinds-and-order.feature` | `@BeforeAll`, `@BeforeStep`, tag expressions on hooks, and Before/After order |
-| 05 | Rules and Doc Strings | `05-documentation/rules-and-docstrings.feature` | `Rule:` blocks and typed JSON Doc Strings with `@DocStringType` |
-| 05 | Doc String content types | `05-documentation/docstring-content-types.feature` | Plain-text Doc Strings, choosing a converter by content type, a Background inside a Rule, and XXE-safe XML parsing |
-| 06 | Scenario state | `06-state/dependency-injection.feature` | Constructor injection and scenario-scoped state with PicoContainer |
-| 07 | AI quality | `07-ai/responsible-ai.feature` | Deterministic BDD contracts for redaction and human review, no API key needed |
-| 08 | Page Object UI lesson | `08-ui/page-object-login.feature` | Page Objects with a fluent API, `data-test` locators, explicit waits, a browser per scenario through PicoContainer, screenshots on failure. Runs on the live [SauceDemo](https://www.saucedemo.com/) practice shop; a bundled mirror lets CI run it offline |
-| 08 | External UI sample | `08-ui/selenium-web-form.feature` | Selenium's hosted sample form, tagged `@external`; the live UI workflow runs it |
-| 09 | Gherkin in other languages | `09-i18n/gherkin-en-francais.feature` | `# language: fr`, translated keywords and `io.cucumber.java.fr` annotations |
-| 10 | Tag expressions and status | `10-tags-and-status/tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
+| 01 | Gherkin fundamentals | `01-basics/01-gherkin-basics.feature` | Features, scenarios, tags and readable Given/When/Then |
+| 01 | Background and keywords | `01-basics/02-background-and-step-keywords.feature` | Shared Background steps, And, But and the `*` keyword |
+| 02 | Cucumber Expressions | `02-expressions/01-cucumber-expressions.feature` | `{int}`, `{double}`, `{word}`, `{string}`, optional text, alternatives and a custom `@ParameterType` |
+| 02 | Regex and custom types | `02-expressions/02-regular-expressions-and-custom-types.feature` | Anchored regex steps, a two-group `{money}` type, the anonymous `{}` parameter and `@DefaultParameterTransformer` |
+| 03 | Outlines and tables | `03-data/01-scenario-outlines-and-datatables.feature` | Examples and `@DataTableType` mapping rows to a Java record |
+| 03 | Data table shapes | `03-data/02-data-table-shapes-and-login.feature` | Tables as lists, lists of maps and key/value maps; tagged Examples blocks |
+| 03 | Transpose and the table API | `03-data/03-transpose-and-table-api.feature` | `@Transpose`, default entry and cell transformers, the `DataTable` API, `DataTable.diff` and `assertAll` soft checks |
+| 04 | Hooks and attachments | `04-hooks/01-tags-hooks-and-attachments.feature` | Named, conditional hooks and report attachments |
+| 04 | Hook kinds and order | `04-hooks/02-hook-kinds-and-order.feature` | `@BeforeAll`, `@BeforeStep`, tag expressions on hooks, and Before/After order |
+| 05 | Rules and Doc Strings | `05-documentation/01-rules-and-docstrings.feature` | `Rule:` blocks and typed JSON Doc Strings with `@DocStringType` |
+| 05 | Doc String content types | `05-documentation/02-docstring-content-types.feature` | Plain-text Doc Strings, choosing a converter by content type, a Background inside a Rule, and XXE-safe XML parsing |
+| 06 | Scenario state | `06-state/01-dependency-injection.feature` | Constructor injection and scenario-scoped state with PicoContainer |
+| 07 | AI quality | `07-ai/01-responsible-ai.feature` | Deterministic BDD contracts for redaction and human review, no API key needed |
+| 08 | Page Object UI lesson | `08-ui/01-page-object-login.feature` | Page Objects with a fluent API, `data-test` locators, explicit waits, a browser per scenario through PicoContainer, screenshots on failure. Runs on the live [SauceDemo](https://www.saucedemo.com/) practice shop; a bundled mirror lets CI run it offline |
+| 08 | External UI sample | `08-ui/02-selenium-web-form.feature` | Selenium's hosted sample form, tagged `@external`; the live UI workflow runs it |
+| 09 | Gherkin in other languages | `09-i18n/01-gherkin-en-francais.feature` | `# language: fr`, translated keywords and `io.cucumber.java.fr` annotations |
+| 10 | Tag expressions and status | `10-tags-and-status/01-tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
 
-The login lessons use an in-memory demo service with the public OrangeHRM demo pair (`Admin` / `admin123`), so they run offline. For a full Page Object UI framework, see [ui_automation_cucumber](https://github.com/logeshlodi/ui_automation_cucumber).
+The login lessons use an in-memory demo service with the public OrangeHRM demo pair (`Admin` / `admin123`), so they run offline. For a full Page Object UI framework, see [project-cucumber-ui-framework](https://github.com/logeshlodi/project-cucumber-ui-framework).
 
 ## Project structure
 
 ```text
 src/test/
   java/io/github/logeshlodi/cucumber/
-    RunCucumberTest.java      JUnit Platform suite that runs every feature
+    runner/CucumberRunner.java  JUnit Platform suite that runs every feature
     steps/                    Step definitions, one class per lesson
     hooks/                    Before/After hooks, including the hook-order lesson
     support/                  Small domain classes, records and the Jackson transformers
@@ -97,7 +97,7 @@ src/test/
     ui/pages/                 Page Objects for the practice shop (SauceDemo or its mirror)
   resources/
     cucumber.properties       Glue and report plugins
-    features/NN-topic/        Feature files, numbered in learning order
+    features/NN-topic/        Lesson folders; NN-topic.feature files inside, numbered in learning order
     practice-site/            Local mirror of SauceDemo, for offline UI runs
 docs/                         Roadmap, interview prep, enterprise notes, setup, validation report
 scripts/                      Re-run failed scenarios (bash and PowerShell)
@@ -169,7 +169,7 @@ How the UI code is built, under `src/test/java/io/github/logeshlodi/cucumber/ui/
 - `pages/LoginPage` and `pages/DashboardPage`: Page Objects whose methods return the next page, so steps read like the user journey.
 - `UiHooks`: attaches a screenshot and the page URL to the Cucumber report when a scenario fails, then quits the browser.
 
-For a full UI framework (configuration files, logging, many more page types), see [ui_automation_cucumber](https://github.com/logeshlodi/ui_automation_cucumber).
+For a full UI framework (configuration files, logging, many more page types), see [project-cucumber-ui-framework](https://github.com/logeshlodi/project-cucumber-ui-framework).
 
 ### Selenium Grid in Docker
 

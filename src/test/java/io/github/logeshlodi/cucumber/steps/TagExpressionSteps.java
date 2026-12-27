@@ -30,8 +30,8 @@ public class TagExpressionSteps {
         try {
             Expression parsed = TagExpressionParser.parse(expression);
             matches = parsed.evaluate(scenarioTags);
-        } catch (TagExpressionException e) {
-            parseError = e;
+        } catch (TagExpressionException exception) {
+            parseError = exception;
         }
     }
 

@@ -14,7 +14,7 @@ BDD is a collaboration practice: business, developers and testers agree on examp
 Given sets up context, When performs the one action under test, Then checks the outcome. Cucumber does not enforce this; it matches on step text only. The order is for the reader.
 
 **What is a Background?**
-Steps that run before every scenario in the feature (or in the Rule, if placed inside one). Lesson `01-basics/background-and-step-keywords.feature`.
+Steps that run before every scenario in the feature (or in the Rule, if placed inside one). Lesson `01-basics/02-background-and-step-keywords.feature`.
 
 ## Intermediate
 

@@ -82,8 +82,8 @@ public class DocStringSteps {
     public void iTryToAddThisReleaseNote(String xml) {
         try {
             latest = releaseNote(xml);
-        } catch (Exception e) {
-            rejection = e;
+        } catch (Exception exception) {
+            rejection = exception;
         }
     }
 

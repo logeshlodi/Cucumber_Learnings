@@ -15,8 +15,8 @@ Operating systems: Windows, macOS and Linux. CI proves Windows and Linux on ever
 ## Step-by-step setup
 
 ```powershell
-git clone https://github.com/logeshlodi/Cucumber_Learnings.git
-cd Cucumber_Learnings
+git clone https://github.com/logeshlodi/learn-cucumber-bdd.git
+cd learn-cucumber-bdd
 java -version                 # must print 25 or newer
 .\mvnw.cmd verify             # macOS and Linux: ./mvnw verify
 ```
@@ -29,14 +29,14 @@ Open `target/cucumber-reports/cucumber.html` in a browser to see the report.
 2. File, Project Structure: set the SDK and language level to 25.
 3. Install the bundled **Cucumber for Java** and **Gherkin** plugins if they are off.
 4. Right-click a `.feature` file and choose Run. If it says no glue found, edit the run configuration and set Glue to `io.github.logeshlodi.cucumber`.
-5. To run the whole suite as CI does, run `RunCucumberTest`.
+5. To run the whole suite as CI does, run `CucumberRunner`.
 
 ## Eclipse
 
 1. File, Import, Existing Maven Projects.
 2. Install **Cucumber Eclipse Plugin** from the Eclipse Marketplace for feature-file highlighting and step navigation.
 3. Window, Preferences, Java, Installed JREs: add JDK 25 and select it.
-4. Run `RunCucumberTest` as a JUnit test (JUnit 5 runner).
+4. Run `CucumberRunner` as a JUnit test (JUnit 5 runner).
 
 The repository no longer commits `.project`, `.classpath` or `.settings/`; Eclipse regenerates them.
 

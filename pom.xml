@@ -6,11 +6,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.github.logeshlodi</groupId>
-    <artifactId>cucumber-learnings</artifactId>
+    <artifactId>learn-cucumber-bdd</artifactId>
     <version>3.0.0-SNAPSHOT</version>
     <name>Cucumber Learnings</name>
     <description>A modern, runnable Cucumber-JVM learning project.</description>
-    <url>https://github.com/logeshlodi/Cucumber_Learnings</url>
+    <url>https://github.com/logeshlodi/learn-cucumber-bdd</url>
 
     <licenses>
         <license>
@@ -180,7 +180,7 @@
                 <configuration>
                     <useModulePath>false</useModulePath>
                     <includes>
-                        <include>**/RunCucumberTest.java</include>
+                        <include>**/CucumberRunner.java</include>
                     </includes>
                     <systemPropertyVariables>
                         <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>

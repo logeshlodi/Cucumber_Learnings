@@ -90,9 +90,9 @@ public enum BrowserType {
     public static BrowserType from(String name) {
         try {
             return valueOf(name.trim().toUpperCase(Locale.ROOT));
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException exception) {
             throw new IllegalArgumentException(
-                    "Unknown browser '" + name + "'. Use chrome, firefox or edge.", e);
+                    "Unknown browser '" + name + "'. Use chrome, firefox or edge.", exception);
         }
     }
 }

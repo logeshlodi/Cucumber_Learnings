@@ -1,6 +1,6 @@
 # Interview prep: framework, parallel runs, reporting and CI/CD
 
-Covers the build, runner and automation files: `pom.xml`, `RunCucumberTest`, `cucumber.properties`, `.github/workflows`, `docker-compose.yml` and `scripts/`.
+Covers the build, runner and automation files: `pom.xml`, `CucumberRunner`, `cucumber.properties`, `.github/workflows`, `docker-compose.yml` and `scripts/`.
 
 ## Beginner
 

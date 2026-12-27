@@ -4,8 +4,8 @@ This is a learning repository, so every change should make a concept easier to l
 
 ## Add or change a lesson
 
-1. Put the feature file in the numbered folder for its topic under `src/test/resources/features/`, or start the next number for a new topic.
-2. Put its glue under `src/test/java/io/github/logeshlodi/cucumber/` (`steps/`, `hooks/`, `support/` or `ui/`). Keep step definitions thin and put rules in small support classes.
+1. Put the feature file in the numbered folder for its topic under `src/test/resources/features/`, or start the next number for a new topic. Name it `NN-topic.feature` with the next number in that folder, in learning order (for example `03-data/04-my-new-lesson.feature`).
+2. Put its glue under `src/test/java/io/github/logeshlodi/cucumber/` (`steps/`, `hooks/`, `support/` or `ui/`). Keep step definitions thin and put rules in small support classes. Class names end in their role (`...Steps`, `...Hooks`, `...Page`, `...Runner`); methods and variables are camelCase and say what they hold.
 3. Every `Then` step must assert something. A scenario that can never fail teaches nothing.
 4. Keep the default run deterministic and offline. Tag anything else:
    - `@ui` needs a browser (and runs on its live site by default), `@local` also has a bundled offline mirror, `@external` needs the internet,

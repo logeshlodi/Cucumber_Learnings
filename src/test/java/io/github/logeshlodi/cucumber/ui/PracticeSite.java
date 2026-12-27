@@ -70,8 +70,8 @@ public final class PracticeSite {
         }
         try {
             return Path.of(index.toURI()).getParent();
-        } catch (URISyntaxException e) {
-            throw new IllegalStateException("Cannot locate the practice site", e);
+        } catch (URISyntaxException exception) {
+            throw new IllegalStateException("Cannot locate the practice site", exception);
         }
     }
 }
