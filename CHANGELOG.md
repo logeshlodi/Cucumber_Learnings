@@ -4,6 +4,10 @@ Notable changes to this learning repository. Dates are when the change reached `
 
 ## Unreleased
 
+### Lesson 12: dashboard report
+- Profile `reports`: maven-cucumber-reporting 5.11.0 (masterthought, LGPL-2.1, a build tool only) reads the Cucumber JSON and writes `target/cucumber-html-reports/`, with pass rates by feature, tag and step, durations, failures and run details (platform, Java, tags, build number).
+- CI builds the dashboard on Linux and uploads it with the other reports. Roadmap step 19b added. Idea from the bookmarked CucumberReportsDemo and multiple-cucumber-html-reporter, written fresh.
+
 ### Lesson 11: step styles
 - `11-step-styles/01-generic-ui-steps.feature` with `ui/GenericUiSteps`: a reusable UI step library (type, click, check, count by `data-test` name).
 - `11-step-styles/02-business-language.feature` with `ui/ShopperSteps`: the same checks in business language over the Page Objects, with when to use each style.

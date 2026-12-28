@@ -40,6 +40,9 @@
         <!-- Default verification stays deterministic and offline-friendly. -->
         <cucumber.filter.tags>not @ui and not @wip</cucumber.filter.tags>
         <cucumber.execution.parallel.enabled>false</cucumber.execution.parallel.enabled>
+        <!-- Lesson 12: the dashboard report (profile reports) and the build number it shows. -->
+        <cucumber.dashboard.version>5.11.0</cucumber.dashboard.version>
+        <dashboard.build>local</dashboard.build>
         <cucumber.execution.parallel.config.strategy>fixed</cucumber.execution.parallel.config.strategy>
         <cucumber.execution.parallel.config.fixed.parallelism>4</cucumber.execution.parallel.config.fixed.parallelism>
         <cucumber.ui.headless>true</cucumber.ui.headless>
@@ -255,6 +258,50 @@
             <properties>
                 <cucumber.filter.tags>not @wip</cucumber.filter.tags>
             </properties>
+        </profile>
+        <profile>
+            <!--
+              Lesson 12: a dashboard report. After the tests, maven-cucumber-reporting reads
+              target/cucumber-reports/*.json and writes target/cucumber-html-reports/overview-features.html:
+              pass rates per feature, tag and step, durations, failures with their screenshots.
+              ./mvnw verify -Preports
+            -->
+            <id>reports</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>net.masterthought</groupId>
+                        <artifactId>maven-cucumber-reporting</artifactId>
+                        <version>${cucumber.dashboard.version}</version>
+                        <executions>
+                            <execution>
+                                <id>cucumber-dashboard</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <projectName>learn-cucumber-bdd</projectName>
+                                    <buildNumber>${dashboard.build}</buildNumber>
+                                    <outputDirectory>${project.build.directory}</outputDirectory>
+                                    <inputDirectory>${project.build.directory}/cucumber-reports</inputDirectory>
+                                    <jsonFiles>
+                                        <param>**/*.json</param>
+                                    </jsonFiles>
+                                    <!-- Shown at the top of the report: where and on what this run happened. -->
+                                    <classifications>
+                                        <Platform>${os.name}</Platform>
+                                        <Java>${java.version}</Java>
+                                        <Tags>${cucumber.filter.tags}</Tags>
+                                    </classifications>
+                                    <!-- Failing scenarios already fail the build in Surefire; the report only reports. -->
+                                    <checkBuildResult>false</checkBuildResult>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
         </profile>
         <profile>
             <id>parallel</id>
