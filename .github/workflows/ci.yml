@@ -41,7 +41,7 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           chmod +x mvnw
-          ./mvnw --batch-mode --no-transfer-progress verify
+          ./mvnw --batch-mode --no-transfer-progress verify -Preports -Ddashboard.build=${{ github.run_number }}
 
       - name: Verify deterministic Cucumber lessons (Windows)
         if: runner.os == 'Windows'
@@ -69,6 +69,7 @@ jobs:
           name: cucumber-reports-java-25-${{ matrix.os }}
           path: |
             target/cucumber-reports/
+            target/cucumber-html-reports/
             target/surefire-reports/
           if-no-files-found: warn
           retention-days: 14

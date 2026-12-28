@@ -42,6 +42,7 @@ Every exercise should end with `.\mvnw.cmd verify` passing. If you break a scena
 | 17 | Failure evidence | `ui/UiHooks.java` | Make a UI scenario fail and find its screenshot in the HTML report |
 | 18 | Parallel runs | `pom.xml` `parallel` profile | Explain why the suite is safe in parallel (scenario-scoped objects, no static mutable state except the read-only practice site) |
 | 19 | Re-running failures | `scripts/rerun-failed.*` | Fail two scenarios, then re-run only those |
+| 19b | Dashboard report | `pom.xml` `reports` profile | Run `./mvnw verify -Preports`, open `target/cucumber-html-reports/overview-tags.html`, and find the slowest step; then add a `Browser` classification for UI runs |
 | 20 | CI/CD | `.github/workflows/*.yml` | Add a job that runs only `@smoke` scenarios on pull requests |
 | 21 | Responsible AI checks | `07-ai/01-responsible-ai.feature`, `support/SafeLearningAssistant.java` | Add a rule that the assistant never answers with an email address |
 

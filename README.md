@@ -83,6 +83,7 @@ Reports are written to `target/cucumber-reports/` and Surefire results to `targe
 | 10 | Tag expressions and status | `10-tags-and-status/01-tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
 | 11 | Generic UI steps | `11-step-styles/01-generic-ui-steps.feature` | A reusable step library (type, click, check by `data-test` name) that drives any page with no new Java, and why it reads like a click script |
 | 11 | Business-language steps | `11-step-styles/02-business-language.feature` | The same checks as goals ("a standard shopper is signed in") over Page Objects; when to use each style, and why not to mix them |
+| 12 | Dashboard report | `pom.xml` profile `reports` | `./mvnw verify -Preports` turns the Cucumber JSON into an HTML dashboard: pass rates by feature, tag and step, durations, failures with screenshots, and run details such as platform and tags |
 
 The login lessons use an in-memory demo service with the public OrangeHRM demo pair (`Admin` / `admin123`), so they run offline. For a full Page Object UI framework, see [project-cucumber-ui-framework](https://github.com/logeshlodi/project-cucumber-ui-framework).
 
@@ -214,6 +215,7 @@ A re-run helps you tell a real failure from a flaky one. It is not a fix: a scen
 | Cucumber JSON | `target/cucumber-reports/cucumber.json` | Input for third-party dashboards |
 | JUnit XML | `target/cucumber-reports/cucumber.xml` and `target/surefire-reports/` | CI test tabs (GitHub, Jenkins, Azure DevOps) |
 | Rerun list | `target/cucumber-reports/rerun.txt` | The failed scenarios, for `scripts/rerun-failed` |
+| Dashboard (`-Preports`) | `target/cucumber-html-reports/overview-features.html` | Pass rates by feature, tag and step, slowest steps, failures; to share with the team |
 
 CI uploads these as build artifacts for 14 days.
 
