@@ -46,6 +46,13 @@ When nobody outside the automation team reads the scenarios. Then plain JUnit or
 - A bank runs 40 `@smoke` UI journeys on every pull request against a Selenium Grid in Kubernetes, and 1,500 regression scenarios nightly in parallel across Chrome, Firefox and Edge.
 - A flaky suite is fixed by removing `Thread.sleep`, deleting the implicit wait, moving to `data-test` locators and giving each scenario its own browser.
 
+## Generic steps or business steps (lesson 11)
+
+- **What are generic UI steps?** A small library like "I type {string} into the {string} field" and "I click the {string} button" that drives any page by element names. Testers can write scenarios with no new Java.
+- **Why do many teams move away from them?** Scenarios turn into click scripts: they say how, not what, so they do not document the rule, and a redesign breaks many feature files. Business steps ("a locked-out shopper tries to sign in") push the clicks into Page Objects, so one class changes.
+- **Is there a place for generic steps?** Quick smoke checks of a page nobody has modelled yet, or exploratory automation by testers. Keep them out of the living documentation, and never mix both styles in one scenario.
+- **Real-world scenario:** an inherited suite of 600 click-by-click scenarios breaks with every UI release. Group the scenarios by business goal, write one business step and Page Object per goal, migrate the most-read features first, and keep the generic library only for smoke checks.
+
 ## Common mistakes
 
 - `Thread.sleep` instead of explicit waits.

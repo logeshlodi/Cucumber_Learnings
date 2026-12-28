@@ -4,6 +4,11 @@ Notable changes to this learning repository. Dates are when the change reached `
 
 ## Unreleased
 
+### Lesson 11: step styles
+- `11-step-styles/01-generic-ui-steps.feature` with `ui/GenericUiSteps`: a reusable UI step library (type, click, check, count by `data-test` name).
+- `11-step-styles/02-business-language.feature` with `ui/ShopperSteps`: the same checks in business language over the Page Objects, with when to use each style.
+- Both run in the `@ui @local` CI job on the bundled mirror and in the live UI workflow. Roadmap step 15b and interview questions added. Idea from the bookmarked selenium-cucumber project (MIT), credited in the README.
+
 ### Naming convention
 - Names follow the convention shared by every learning repository: the lesson feature files are numbered in learning order inside their folders (`01-basics/01-gherkin-basics.feature`, `03-data/03-transpose-and-table-api.feature`, ...), `RunCucumberTest` is now `runner/CucumberRunner` (Surefire includes it by name), caught exceptions are named `exception`, and the Maven artifact is `io.github.logeshlodi:learn-cucumber-bdd`. Step text, tags and the scenarios CI runs are unchanged.
 

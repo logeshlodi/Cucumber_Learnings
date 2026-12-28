@@ -81,6 +81,8 @@ Reports are written to `target/cucumber-reports/` and Surefire results to `targe
 | 08 | External UI sample | `08-ui/02-selenium-web-form.feature` | Selenium's hosted sample form, tagged `@external`; the live UI workflow runs it |
 | 09 | Gherkin in other languages | `09-i18n/01-gherkin-en-francais.feature` | `# language: fr`, translated keywords and `io.cucumber.java.fr` annotations |
 | 10 | Tag expressions and status | `10-tags-and-status/01-tag-expressions-and-status.feature` | `and`, `or`, `not` and brackets checked with Cucumber's own parser, plus a `@wip` pending step |
+| 11 | Generic UI steps | `11-step-styles/01-generic-ui-steps.feature` | A reusable step library (type, click, check by `data-test` name) that drives any page with no new Java, and why it reads like a click script |
+| 11 | Business-language steps | `11-step-styles/02-business-language.feature` | The same checks as goals ("a standard shopper is signed in") over Page Objects; when to use each style, and why not to mix them |
 
 The login lessons use an in-memory demo service with the public OrangeHRM demo pair (`Admin` / `admin123`), so they run offline. For a full Page Object UI framework, see [project-cucumber-ui-framework](https://github.com/logeshlodi/project-cucumber-ui-framework).
 
@@ -233,6 +235,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: one concept per feature file i
 ## Future enhancements
 
 An offline API testing lesson, a Spring dependency-injection variant, and Allure reports are next on the list; see the [validation report](docs/validation-report.md#future-improvements).
+
+## Credits
+
+Lesson 11's generic step library follows the idea of the predefined steps in the bookmarked
+[selenium-cucumber](https://github.com/selenium-cucumber/selenium-cucumber-java) project (MIT licence).
+The code here was written fresh, with Cucumber Expressions and `data-test` locators.
 
 ## License
 
