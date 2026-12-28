@@ -172,7 +172,8 @@ public class ControlsSteps {
     @Given("the-internet's {string} page is open")
     public void theInternetPageIsOpen(String path) {
         driver().get(THE_INTERNET + path);
-        visible(By.id("content"));
+        // Every page has a #content area, except the frame set of nested_frames.
+        session.await().until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("#content, frameset")));
     }
 
     @When("I tick checkbox {int} and untick checkbox {int}")
@@ -539,7 +540,9 @@ public class ControlsSteps {
 
     @Then("a tooltip says {string}")
     public void aTooltipSays(String text) {
-        assertEquals(text, visible(By.cssSelector(".ui-tooltip")).getText().strip());
+        // The mouse may cross another element with a tooltip on its way, so wait for the one with this text.
+        session.await().until(d -> d.findElements(By.cssSelector(".ui-tooltip")).stream()
+                .anyMatch(tip -> tip.isDisplayed() && tip.getText().strip().equals(text)));
     }
 
     @Then("a modal dialog titled {string} is shown")
