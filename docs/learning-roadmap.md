@@ -38,6 +38,7 @@ Every exercise should end with `.\mvnw.cmd verify` passing. If you break a scena
 | --- | --- | --- | --- |
 | 15 | Page Object UI lesson | `08-ui/01-page-object-login.feature`, `ui/pages/*`, `ui/BrowserSession.java` | Add a "product count" check to `DashboardPage` without changing any locator outside that class |
 | 15b | Generic steps or business steps | `11-step-styles/*.feature`, `ui/GenericUiSteps.java`, `ui/ShopperSteps.java` | Rename `data-test="username"` in the bundled page and count how many feature files each style makes you change; then put it back |
+| 15c | Every common control (live) | `13-ui-controls/*.feature`, `ui/ControlsSteps.java` | Add a scenario for the-internet's `/frames` page; then run only part 3 with `-Pui "-Dcucumber.features=classpath:features/13-ui-controls/03-jquery-ui-widgets.feature"` |
 | 16 | Browsers and Grid | `ui/BrowserType.java`, `ui/DriverFactory.java`, `docker-compose.yml` | Run the UI lesson on Firefox on the Grid, then in parallel |
 | 17 | Failure evidence | `ui/UiHooks.java` | Make a UI scenario fail and find its screenshot in the HTML report |
 | 18 | Parallel runs | `pom.xml` `parallel` profile | Explain why the suite is safe in parallel (scenario-scoped objects, no static mutable state except the read-only practice site) |

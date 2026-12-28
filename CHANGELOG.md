@@ -4,6 +4,10 @@ Notable changes to this learning repository. Dates are when the change reached `
 
 ## Unreleased
 
+### Lesson 13: every common control, live
+- `13-ui-controls/`: four feature files with `ui/ControlsSteps`, one scenario per common control on live practice sites: every field of Selenium's web form (text, password, text area, disabled, read-only, select, datalist, checkbox, radio, colour, date, range), the classic the-internet pages (checkboxes, drop-down, dialogs, context menu, keys, hover, nested frames, windows, shadow DOM, slider, waits, add and remove, broken images, status codes, sortable table, endless scroll, modal, Basic auth, login, upload, location), the jQuery UI widgets (date picker, autocomplete, select menu, submenu, tooltip, modal dialog, drag and drop), and cookies, local storage and screenshots.
+- Tagged `@ui @external`: the default build leaves it out, and the "Live UI lessons" workflow (`-Pui`, Chrome and Firefox) runs it, now also on pull requests that change `13-ui-controls`.
+
 ### Lesson 12: dashboard report
 - Profile `reports`: maven-cucumber-reporting 5.11.0 (masterthought, LGPL-2.1, a build tool only) reads the Cucumber JSON and writes `target/cucumber-html-reports/`, with pass rates by feature, tag and step, durations, failures and run details (platform, Java, tags, build number).
 - CI builds the dashboard on Linux and uploads it with the other reports. Roadmap step 19b added. Idea from the bookmarked CucumberReportsDemo and multiple-cucumber-html-reporter, written fresh.
