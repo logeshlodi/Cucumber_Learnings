@@ -1,4 +1,5 @@
-# Live UI lessons: every @ui scenario on its live practice site (SauceDemo and Selenium's own test page).
+# Live UI lessons: every @ui scenario on its live practice site (SauceDemo, Selenium's own test pages,
+# the-internet.herokuapp.com and the jQuery UI demos).
 #
 # The blocking CI in ci.yml runs the @ui @local lesson on the bundled mirror, so it never depends on a
 # public site. This workflow is the live check: start it by hand from the Actions tab, and it also runs on
@@ -14,6 +15,7 @@ on:
       - 'src/test/java/io/github/logeshlodi/cucumber/ui/**'
       - 'src/test/resources/features/08-ui/**'
       - 'src/test/resources/features/11-step-styles/**'
+      - 'src/test/resources/features/13-ui-controls/**'
       - 'src/test/resources/practice-site/**'
       - 'pom.xml'
       - '.github/workflows/ui-smoke.yml'
