@@ -27,6 +27,7 @@ By the end of the path you can:
 | --- | --- |
 | [Learning roadmap](docs/learning-roadmap.md) | The lessons in order, with an exercise for each |
 | [Interview preparation](docs/interview-prep/README.md) | Beginner to advanced questions with answers, per topic |
+| [How to explain this repo](docs/interview-prep/00-how-to-explain-this-repo.md) | A two-minute answer, design choices, one problem solved and follow-up questions |
 | [Enterprise notes](docs/enterprise-notes.md) | Why each approach is used, when not to, and its trade-offs |
 | [Setup and troubleshooting](docs/setup-and-troubleshooting.md) | Prerequisites, IntelliJ, Eclipse, VS Code, common errors |
 | [Validation report](docs/validation-report.md) | What was checked, versions, risks and future improvements |
