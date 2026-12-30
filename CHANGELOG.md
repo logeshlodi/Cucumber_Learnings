@@ -4,6 +4,9 @@ Notable changes to this learning repository. Dates are when the change reached `
 
 ## Unreleased
 
+### Interview notes (December 29, 2026)
+- `docs/interview-prep/00-how-to-explain-this-repo.md`: a two-minute answer, design choices, one problem solved, follow-up questions and what I would improve, linked first from the interview-prep README and from the README's Documentation table.
+
 ### Lesson 13: every common control, live
 - `13-ui-controls/`: four feature files with `ui/ControlsSteps`, one scenario per common control on live practice sites: every field of Selenium's web form (text, password, text area, disabled, read-only, select, datalist, checkbox, radio, colour, date, range), the classic the-internet pages (checkboxes, drop-down, dialogs, context menu, keys, hover, nested frames, windows, shadow DOM, slider, waits, add and remove, broken images, status codes, sortable table, endless scroll, modal, Basic auth, login, upload, location), the jQuery UI widgets (date picker, autocomplete, select menu, submenu, tooltip, modal dialog, drag and drop), and cookies, local storage and screenshots.
 - Tagged `@ui @external`: the default build leaves it out, and the "Live UI lessons" workflow (`-Pui`, Chrome and Firefox) runs it, now also on pull requests that change `13-ui-controls`.
